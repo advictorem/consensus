@@ -10,7 +10,6 @@ import GhostButton from "@/components/GhostButton";
 import {
   TldrCard,
   NarrativeColumns,
-  StatBand,
   PhotoStream,
   ContainRow,
   PortraitRow,
@@ -18,7 +17,8 @@ import {
   VideoCampaigns,
   QuoteBlock,
 } from "@/components/CaseStudyBlocks";
-import ReelEmbeds from "@/components/ReelEmbeds";
+import ReelsRow, { LaptopMockup } from "@/components/ReelsRow";
+import ShareRail from "@/components/ShareRail";
 import { PROJECTS } from "@/content/projects";
 import { getProject, getProjects } from "@/content";
 import { alternates, isLocale, type Locale } from "@/i18n/config";
@@ -80,6 +80,8 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <>
+      <ShareRail title={`${p.client} — ${p.title.replace("\n", " ")}`} />
+
       <InteriorHero lines={[p.client]} copy={p.title.replace("\n", " ")} image={p.hero} compact nowrap />
 
       {/* Client and services, top right. */}
@@ -90,6 +92,15 @@ export default async function ProjectPage({ params }: Params) {
             <div>
               <p className="t-label text-white/40">{ui.common.client}</p>
               <p className="t-sub mt-3 text-[1.15rem] text-[#3cc1ef]">{p.client}</p>
+              {p.clientMark && (
+                <Image
+                  src={p.clientMark.src}
+                  alt={p.clientMark.alt}
+                  width={160}
+                  height={195}
+                  className="mt-4 h-auto w-[72px] opacity-90"
+                />
+              )}
             </div>
             <div>
               <p className="t-label text-white/40">{ui.common.servicesLabel}</p>
@@ -113,19 +124,13 @@ export default async function ProjectPage({ params }: Params) {
 
       {p.tldr && (
         <section className="container-x pt-[clamp(2.5rem,5vw,4rem)]">
-          <TldrCard label={ui.common.tldr} tldr={p.tldr} />
+          <TldrCard label={ui.common.tldr} tldr={p.tldr} outcomes={p.outcomes} />
         </section>
       )}
 
       {narrative.length > 0 && (
         <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]">
           <NarrativeColumns items={narrative} />
-        </section>
-      )}
-
-      {p.outcomes && p.outcomes.length > 0 && (
-        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]" aria-label={ui.common.impact}>
-          <StatBand outcomes={p.outcomes} />
         </section>
       )}
 
@@ -149,7 +154,7 @@ export default async function ProjectPage({ params }: Params) {
 
       {p.reels && p.reels.length > 0 && (
         <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]">
-          <ReelEmbeds reels={p.reels} label={ui.common.socialCuts} />
+          <ReelsRow reels={p.reels} label={ui.common.socialCuts} />
         </section>
       )}
 
@@ -162,6 +167,17 @@ export default async function ProjectPage({ params }: Params) {
       {showcaseFilms.length > 0 && (
         <section className="container-x pt-[clamp(4rem,8vw,7rem)]">
           <VideoCampaigns heading={ui.common.videoCampaigns} videos={showcaseFilms} playLabel={ui.common.play} />
+        </section>
+      )}
+
+      {p.siteMockup && (
+        <section className="container-x pt-[clamp(3rem,6vw,5rem)]" aria-label={ui.common.siteMockup}>
+          <LaptopMockup
+            frame="/images/work/lottery/laptop-frame.png"
+            site={p.siteMockup.shot}
+            label={ui.common.siteMockup}
+            href={p.siteMockup.href}
+          />
         </section>
       )}
 

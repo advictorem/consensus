@@ -51,7 +51,11 @@ export type Project = {
   outcomesNote?: string;
   vimeo?: { showcase?: string; videoId?: string; title: string; poster?: string }[];
   /** Instagram reels, embedded on the case study. */
-  reels?: { url: string; title: string }[];
+  reels?: { url: string; title: string; src?: string; poster?: string }[];
+  /** Small white client mark shown under the client name. */
+  clientMark?: Media;
+  /** Scrolling site shot shown inside the laptop mockup. */
+  siteMockup?: { shot: string; href?: string };
   /** Pull quote. `flag` marks copy that is a placeholder, not a real statement. */
   quote?: { text: string; name: string; role: string; org: string; flag?: string };
   /** YouTube videos; the first is the lead film. Posters are stored locally. */

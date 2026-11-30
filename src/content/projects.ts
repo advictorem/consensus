@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
     tldr: {
       title: "California Lottery makes school funding personal",
       summary:
-        "The California Lottery's \u201cYou Play, Schools Win\u201d campaign replaced an abstract funding claim with the people closest to it \u2014 teachers, students and school staff, filmed in their own classrooms and published in English and Spanish across film, print, social and community channels. Statewide market trust rose from 37% to 60%, and Hispanic market trust from 35% to 59%.",
+        "The California Lottery's \u201cYou Play, Schools Win\u201d campaign replaced an abstract funding claim with the people closest to it \u2014 **teachers, students and school staff**, filmed in their own classrooms and published in **English and Spanish** across film, print, social and community channels. Statewide market trust rose from **37% to 60%**, and Hispanic market trust from **35% to 59%**.",
       bullets: [
         "An integrated program of campaign films and mini-documentaries, photography, editorial advertising, social-first vertical video and heritage-month graphics.",
         "Bilingual storytelling built for California's English- and Spanish-speaking audiences.",
@@ -34,6 +34,8 @@ export const PROJECTS: Project[] = [
       ],
     },
     services: ["Integrated Campaign", "Public Awareness", "Creative Storytelling", "Digital Media"],
+    clientMark: { src: "/images/clients/calottery-white.png", alt: "California Lottery" },
+    siteMockup: { shot: "/images/work/lottery/lottery27-site.jpg", href: "https://lottery27.vercel.app/" },
     challenge:
       "Californians knew the Lottery existed. Far fewer understood\u2014or believed\u2014that playing contributes to public schools. The campaign had to turn an abstract funding mechanism into something tangible, credible, and personal, across English- and Spanish-speaking audiences statewide.",
     strategy:
