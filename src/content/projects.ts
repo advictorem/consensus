@@ -125,7 +125,6 @@ export const PROJECTS: Project[] = [
       name: "Harjinder K. Shergill Chima",
       role: "Director",
       org: "California Lottery",
-      underline: ["clarity", "vision", "communicate our purpose"],
     },
     related: ["hollywood-bowl", "imagine-town-center"],
     approvals: ["Client approval of published results", "Confirm campaign dates and scope"],

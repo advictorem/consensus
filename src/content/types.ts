@@ -63,8 +63,6 @@ export type Project = {
     role: string;
     org: string;
     flag?: string;
-    /** Phrases inside `text` to mark with an animated doodle underline. */
-    underline?: string[];
   };
   /** YouTube videos; the first is the lead film. Posters are stored locally. */
   youtube?: { id: string; title: string; poster: string }[];
