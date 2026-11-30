@@ -33,7 +33,7 @@ export default function InteriorHero({
         compact ? "min-h-[62svh]" : "min-h-[82svh]"
       } items-end`}
     >
-      <Parallax className="absolute inset-0 -z-20" strength={0.18}>
+      <Parallax className="absolute inset-0 -z-20" strength={0.24}>
         {video ? (
           <AutoplayVideo
             src={video.src}

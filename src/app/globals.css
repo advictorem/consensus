@@ -460,64 +460,16 @@ strong, b { font-weight: 700; }
 /* ------------------------------------------------------------------ */
 /*  Misc                                                               */
 /* ------------------------------------------------------------------ */
-/* Full-bleed campaign photo stream: masonry-ish run drifting right to left.
-   The track holds its items twice and travels -50%, so the loop is seamless. */
-.photo-stream-wrap {
+/* Campaign filmstrip: one full-width row, scrolled by wheel, drag or arrows. */
+.photo-rail {
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  cursor: grab;
 }
-.photo-stream-wrap::-webkit-scrollbar { display: none; }
-.photo-stream {
-  display: flex;
-  width: max-content;
-  align-items: flex-start;
-  gap: 1.75rem;
-  padding-block: 14rem;
-  will-change: transform;
-  animation: photoStream 110s linear infinite;
-}
-@keyframes photoStream {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-@media (prefers-reduced-motion: reduce) { .photo-stream { animation: none; } }
-
-/* Laptop mockup: the keyed screen sits over a long screenshot that scrolls.
-   The plane is laid out at the frame's native 1920x1080 and scaled to the
-   container, so the matrix3d below stays in the coordinate space it was
-   solved in. */
-.laptop-stage { aspect-ratio: 3 / 2; }
-.laptop-plane {
-  position: absolute;
-  inset: 0;
-  width: 1800px;
-  height: 1200px;
-  transform-origin: 0 0;
-  transform: scale(var(--laptop-scale, 1));
-}
-.laptop-screen {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1440px;
-  height: 900px;
-  overflow: hidden;
-  transform-origin: 0 0;
-  background: #0b0b0b;
-  /* Maps the 1440x900 screen onto the laptop's screen quad. */
-  transform: matrix3d(0.620139, 0, 0, 0, -0.038246, 0.580191, 0, -0.000041, 0, 0, 1, 0, 492, 235, 0, 1);
-}
-.laptop-scroll { animation: laptopScroll 110s linear infinite alternate; }
-@keyframes laptopScroll {
-  from { transform: translateY(0); }
-  to { transform: translateY(calc(-100% + 900px)); }
-}
-@media (prefers-reduced-motion: reduce) { .laptop-scroll { animation: none; } }
+.photo-rail::-webkit-scrollbar { display: none; }
 
 /* Share rail */
 .share-rail a, .share-rail button {

@@ -24,43 +24,25 @@ export const PROJECTS: Project[] = [
     intro:
       "Behind every contribution is a story worth telling. We brought the California Lottery's commitment to public education to life through authentic voices, real classrooms, and a statewide campaign designed to connect communities with the impact of their schools.",
     tldr: {
-      title: "California Lottery makes school funding personal",
+      title: "We put a face to school funding.",
       summary:
-        "The California Lottery's \u201cYou Play, Schools Win\u201d campaign replaced an abstract funding claim with the people closest to it \u2014 **teachers, students and school staff**, filmed in their own classrooms and published in **English and Spanish** across film, print, social and community channels. Statewide market trust rose from **37% to 60%**, and Hispanic market trust from **35% to 59%**.",
-      bulletsTitle: "What We Did:",
-      bullets: [
-        "Created an integrated program of campaign films from mini-docs to commercials, photography, editorial advertising and social-first organic content.",
-        "Bilingual storytelling built for California's English- and Spanish-speaking audiences.",
-        "Increased trust among key demographics, target audiences and important stakeholders.",
-        "Curated earned media segments such as CBS Sacramento, NBCLA and Good Day LA.",
-      ],
+        "We transformed the California Lottery's \u201cYou Play, Schools Win\u201d campaign into a human-centered storytelling platform featuring real teachers, students, and school staff. Through bilingual films, photography, print, social content, and earned media coverage on CBS Sacramento, NBC Los Angeles, and Good Day LA, we made the Lottery's impact personal, visible, and relatable. **Statewide trust climbed from 37% to 60%, and Hispanic audience trust from 35% to 59%.**",
+      bullets: [],
     },
     services: ["Integrated Campaign", "Public Awareness", "Creative Storytelling", "Digital Media"],
     clientMark: { src: "/images/clients/calottery-white.png", alt: "California Lottery" },
-    siteMockup: { shot: "/images/work/lottery/lottery27-site.jpg", href: "https://lottery27.vercel.app/" },
     challenge:
       "Californians knew the Lottery existed. Far fewer understood\u2014or believed\u2014that playing contributes to public schools. The campaign had to turn an abstract funding mechanism into something tangible, credible, and personal, across English- and Spanish-speaking audiences statewide.",
     strategy:
       "We produced a series of integrated campaigns from commercials, mini-documentaries, paid media assets, organic social content and public corporate messaging across broadcast, digital, social, and community channels.",
     impact:
       "Statewide market trust rose from **37% to 60%**, and trust in the Hispanic market from **35% to 59%**, alongside directional gains in positive sentiment and play intent. Figures are as reported in the Consensus 2025 capabilities presentation.",
-    youtube: [
-      { id: "YjthhBMQH5Q", title: "You Play, Schools Win! Celebrating 40 Years Together", poster: "/images/work/lottery/school-bus.jpg" },
-      { id: "6BOGHSQB7Ek", title: "You Play, Schools Win! $46B For California Public Education Since 1985", poster: "/images/work/lottery/yt/6BOGHSQB7Ek.jpg" },
-      { id: "peG8sgF_nSY", title: "You Play, Schools Win: Empowering The Next Generation", poster: "/images/work/lottery/yt/peG8sgF_nSY.jpg" },
-      { id: "-LVBvCosKw4", title: "You Play, Schools Win: El Sol Academy After-School Programming", poster: "/images/work/lottery/yt/-LVBvCosKw4.jpg" },
-      { id: "BEIALWvNhfs", title: "You Play, Schools Win: Robla Elementary School Library", poster: "/images/work/lottery/yt/BEIALWvNhfs.jpg" },
-      { id: "_M8Ulw9bLk0", title: "Tierra Del Sol Middle School: Mentorship Program Funding", poster: "/images/work/lottery/yt/_M8Ulw9bLk0.jpg" },
-      { id: "6lXUl4wXJa0", title: "Burrel Elementary School: Funding Curriculum and Academic Resources", poster: "/images/work/lottery/yt/6lXUl4wXJa0.jpg" },
-      { id: "_4TSs8I-qAc", title: "How Lottery Funding Supports Student Well-being at John Muir Charter School", poster: "/images/work/lottery/yt/_4TSs8I-qAc.jpg" },
-      { id: "x8VIJJQpQmo", title: "Supporting a Safe Learning Environment at Plymouth Elementary", poster: "/images/work/lottery/yt/x8VIJJQpQmo.jpg" },
-      { id: "F-xV5GSLrf8", title: "From School Supplies to Student Success", poster: "/images/work/lottery/yt/F-xV5GSLrf8.jpg" },
-      { id: "x6jVEpMLSD0", title: "Celebrating the Communities That Shape California", poster: "/images/work/lottery/yt/x6jVEpMLSD0.jpg" },
-      { id: "RXSxU4mDxWM", title: "Honoring The Visionaries That Shape Our Communities", poster: "/images/work/lottery/yt/RXSxU4mDxWM.jpg" },
-      { id: "wcjENxNfvM4", title: "Celebrating Diversity – March 2025", poster: "/images/work/lottery/yt/wcjENxNfvM4.jpg" },
-      { id: "kLrr5D8prGE", title: "California Lottery Supports Public Education", poster: "/images/work/lottery/yt/kLrr5D8prGE.jpg" },
-      { id: "DENe6EmwjGo", title: "California Public Schools Win!", poster: "/images/work/lottery/yt/DENe6EmwjGo.jpg" },
-    ],
+    leadFilm: {
+      src: "/media/lottery-sizzle.mp4",
+      preview: "/media/lottery-sizzle-preview.mp4",
+      poster: "/images/work/lottery/sizzle-poster.jpg",
+      title: "You Play, Schools Win \u2014 earned media sizzle",
+    },
     vimeo: [
       { showcase: "https://vimeo.com/showcase/12364580?video=1217814087", videoId: "1217814087", title: "California Lottery \u2014 Anthem", poster: "/images/work/lottery/vimeo/1217814087.jpg" },
       { showcase: "https://vimeo.com/showcase/12364580?video=1217813011", videoId: "1217813011", title: "Sacramento State \u2014 MJ Vincent", poster: "/images/work/lottery/vimeo/1217813011.jpg" },
@@ -122,6 +104,13 @@ export const PROJECTS: Project[] = [
           { src: "/images/work/lottery/poster-mockup.jpg", alt: "Three You Play, Schools Win student-athletics posters displayed on street furniture" },
         ],
       },
+      {
+        label: "Campaign key art",
+        layout: "mockup",
+        items: [
+          { src: "/images/work/lottery/key-art.png", alt: "You Play, Schools Win key art: a sunburst of California educators, students and school staff" },
+        ],
+      },
     ],
     outcomes: [
       { value: "37\u219260%", label: "Statewide market trust", note: "Reported in the 2025 capabilities deck" },
@@ -131,7 +120,6 @@ export const PROJECTS: Project[] = [
     quote: {
       // Client-supplied wording, attributed to a named public official.
       // Not yet confirmed by the California Lottery — see HANDOFF.md.
-      flag: "Pending approval",
       text:
         "Consensus helped us bring clarity and vision to our mission through powerful storytelling and compelling creative. Their ability to capture the real-world impact of Lottery funding on students, educators, and school communities across California has helped us communicate our purpose in a way that is authentic, meaningful, and memorable.",
       name: "Harjinder K. Shergill Chima",

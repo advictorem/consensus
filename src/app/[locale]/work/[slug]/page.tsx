@@ -5,7 +5,7 @@ import InteriorHero from "@/components/InteriorHero";
 import SectionHeader from "@/components/SectionHeader";
 import ProjectCard from "@/components/ProjectCard";
 import FilmPlayer from "@/components/FilmPlayer";
-import YouTubePlayer from "@/components/YouTubePlayer";
+import FeatureVideo from "@/components/FeatureVideo";
 import GhostButton from "@/components/GhostButton";
 import {
   TldrCard,
@@ -17,7 +17,7 @@ import {
   VideoCampaigns,
   QuoteBlock,
 } from "@/components/CaseStudyBlocks";
-import ReelsRow, { LaptopMockup } from "@/components/ReelsRow";
+import ReelsRow from "@/components/ReelsRow";
 import ShareRail from "@/components/ShareRail";
 import { PROJECTS } from "@/content/projects";
 import { getProject, getProjects } from "@/content";
@@ -67,7 +67,6 @@ export default async function ProjectPage({ params }: Params) {
   ].filter(Boolean) as { label: string; body: string[] }[];
 
   const services = p.services ?? p.tags;
-  const [leadFilm] = p.youtube ?? [];
   const sets = p.gallerySets ?? [];
   const streamItems = sets.filter((g) => g.layout === "stream").flatMap((g) => g.items);
   const containSets = sets.filter((g) => g.layout === "contain");
@@ -97,7 +96,7 @@ export default async function ProjectPage({ params }: Params) {
                   alt={p.clientMark.alt}
                   width={160}
                   height={195}
-                  className="mt-4 h-auto w-[83px] opacity-90"
+                  className="mt-4 h-auto w-[91px] opacity-90"
                 />
               )}
             </div>
@@ -115,9 +114,15 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </section>
 
-      {leadFilm && (
+      {p.leadFilm && (
         <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.campaignVideo}>
-          <YouTubePlayer id={leadFilm.id} title={leadFilm.title} poster={leadFilm.poster} priority />
+          <FeatureVideo
+            src={p.leadFilm.src}
+            preview={p.leadFilm.preview}
+            poster={p.leadFilm.poster}
+            title={p.leadFilm.title}
+            priority
+          />
         </section>
       )}
 
@@ -168,17 +173,6 @@ export default async function ProjectPage({ params }: Params) {
       {p.film && (
         <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.campaignVideo}>
           <FilmPlayer src={p.film.src} poster={p.film.poster} title={p.film.title} />
-        </section>
-      )}
-
-      {p.siteMockup && (
-        <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.siteMockup}>
-          <LaptopMockup
-            frame="/images/work/lottery/laptop-mockup.png"
-            site={p.siteMockup.shot}
-            label={ui.common.siteMockup}
-            href={p.siteMockup.href}
-          />
         </section>
       )}
 

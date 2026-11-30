@@ -2,8 +2,15 @@ import Image from "next/image";
 import type { Media, Project } from "@/content/types";
 
 /** Renders **bold** spans inside otherwise plain copy. */
-function Rich({ text, emphasis = "body" }: { text: string; emphasis?: "body" | "tldr" }) {
-  const strong = emphasis === "tldr" ? "font-bold text-white" : "font-bold text-white";
+function Rich({
+  text,
+  emphasis = "body",
+}: {
+  text: string;
+  emphasis?: "body" | "tldr";
+}) {
+  const strong =
+    emphasis === "tldr" ? "font-bold text-white" : "font-bold text-white";
   return (
     <>
       {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
@@ -23,9 +30,18 @@ function Rich({ text, emphasis = "body" }: { text: string; emphasis?: "body" | "
  * Summary card: a headline, one paragraph that carries the whole story, the
  * headline figures, and the qualifying detail as bullets — all on one field.
  */
-export function TldrCard({ label, tldr }: { label: string; tldr: NonNullable<Project["tldr"]> }) {
+export function TldrCard({
+  label,
+  tldr,
+}: {
+  label: string;
+  tldr: NonNullable<Project["tldr"]>;
+}) {
   return (
-    <div className="mx-auto max-w-[62rem] rounded-[5px] bg-[#754179] p-8 md:p-12" data-reveal>
+    <div
+      className="mx-auto max-w-[62rem] rounded-[5px] bg-[#754179] p-8 md:p-12"
+      data-reveal
+    >
       <p className="inline-block rounded-[5px] bg-black px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white">
         {label}
       </p>
@@ -38,31 +54,49 @@ export function TldrCard({ label, tldr }: { label: string; tldr: NonNullable<Pro
       <p className="mt-6 text-[21px] font-bold leading-[1.35] tracking-normal text-white">
         <Rich text={tldr.summary} emphasis="tldr" />
       </p>
-      {tldr.bulletsTitle && (
-        <p className="mt-9 text-[21px] font-bold leading-[1.35] text-white">{tldr.bulletsTitle}</p>
+      {tldr.bullets.length > 0 && (
+        <ul className="mt-7 grid gap-3">
+          {tldr.bullets.map((b) => (
+            <li
+              key={b}
+              className="flex gap-3 text-[21px] font-bold leading-[1.35] text-white"
+            >
+              <span
+                aria-hidden="true"
+                className="mt-[0.62em] h-[5px] w-[5px] shrink-0 rounded-full bg-white/80"
+              />
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
       )}
-      <ul className={`grid gap-3 ${tldr.bulletsTitle ? "mt-4" : "mt-7"}`}>
-        {tldr.bullets.map((b) => (
-          <li key={b} className="flex gap-3 text-[21px] font-bold leading-[1.35] text-white">
-            <span aria-hidden="true" className="mt-[0.62em] h-[5px] w-[5px] shrink-0 rounded-full bg-white/80" />
-            <span>{b}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
 
 /** Challenge / Approach / Impact side by side. */
-export function NarrativeColumns({ items }: { items: { label: string; body: string[] }[] }) {
+export function NarrativeColumns({
+  items,
+}: {
+  items: { label: string; body: string[] }[];
+}) {
   return (
     <div className="grid gap-x-10 gap-y-14 border-t border-white/12 pt-14 md:grid-cols-3">
       {items.map((it, i) => (
-        <section key={it.label} data-reveal style={{ ["--reveal-delay" as string]: `${i * 120}ms` }}>
-          <h2 className="display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.02]">{it.label}</h2>
+        <section
+          key={it.label}
+          data-reveal
+          style={{ ["--reveal-delay" as string]: `${i * 120}ms` }}
+        >
+          <h2 className="display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.02]">
+            {it.label}
+          </h2>
           <div className="mt-6">
             {it.body.map((b, j) => (
-              <p key={j} className={`text-[1rem] leading-relaxed text-white/75 ${j ? "mt-4" : ""}`}>
+              <p
+                key={j}
+                className={`text-[1rem] leading-relaxed text-white/75 ${j ? "mt-4" : ""}`}
+              >
                 <Rich text={b} />
               </p>
             ))}
@@ -85,12 +119,28 @@ export { default as PhotoStream } from "./PhotoStream";
 /** A row of artwork shown whole, never cropped. */
 const STAGGER = ["md:mt-0", "md:mt-14", "md:mt-5", "md:mt-20", "md:mt-8"];
 
-export function ContainRow({ items, label }: { items: Media[]; label: string }) {
-  const cols = items.length >= 5 ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-3";
+export function ContainRow({
+  items,
+  label,
+}: {
+  items: Media[];
+  label: string;
+}) {
+  const cols =
+    items.length >= 5 ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-3";
   return (
-    <ul className={`grid grid-cols-2 items-start gap-4 md:gap-6 ${cols}`} role="list" aria-label={label}>
+    <ul
+      className={`grid grid-cols-2 items-start gap-4 md:gap-6 ${cols}`}
+      role="list"
+      aria-label={label}
+    >
       {items.map((m, i) => (
-        <li key={m.src} className={STAGGER[i % STAGGER.length]} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 5) * 110}ms` }}>
+        <li
+          key={m.src}
+          className={STAGGER[i % STAGGER.length]}
+          data-reveal
+          style={{ ["--reveal-delay" as string]: `${(i % 5) * 110}ms` }}
+        >
           <Image
             src={m.src}
             alt={m.alt}
@@ -106,11 +156,26 @@ export function ContainRow({ items, label }: { items: Media[]; label: string }) 
 }
 
 /** 4:5 social graphics, shown whole. */
-export function PortraitRow({ items, label }: { items: Media[]; label: string }) {
+export function PortraitRow({
+  items,
+  label,
+}: {
+  items: Media[];
+  label: string;
+}) {
   return (
-    <ul className="grid grid-cols-2 items-start gap-4 md:grid-cols-4 md:gap-6" role="list" aria-label={label}>
+    <ul
+      className="grid grid-cols-2 items-start gap-4 md:grid-cols-4 md:gap-6"
+      role="list"
+      aria-label={label}
+    >
       {items.map((m, i) => (
-        <li key={m.src} className={STAGGER[i % STAGGER.length]} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 4) * 110}ms` }}>
+        <li
+          key={m.src}
+          className={STAGGER[i % STAGGER.length]}
+          data-reveal
+          style={{ ["--reveal-delay" as string]: `${(i % 4) * 110}ms` }}
+        >
           <Image
             src={m.src}
             alt={m.alt}
@@ -127,14 +192,19 @@ export function PortraitRow({ items, label }: { items: Media[]; label: string })
 
 /** A single environmental mockup, shown full width. */
 export function MockupRow({ item, label }: { item: Media; label: string }) {
+  const keyArt = item.src.endsWith(".png");
   return (
-    <div data-reveal aria-label={label}>
+    <div
+      data-reveal
+      aria-label={label}
+      className={keyArt ? "mx-auto max-w-[46rem]" : undefined}
+    >
       <Image
         src={item.src}
         alt={item.alt}
         width={1800}
         height={1350}
-        sizes="100vw"
+        sizes={keyArt ? "(min-width: 768px) 46rem, 100vw" : "100vw"}
         className="h-auto w-full"
       />
     </div>
@@ -160,9 +230,16 @@ export function VideoCampaigns({
       >
         <span className="block">{heading}</span>
       </h2>
-      <ul className="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3" role="list">
+      <ul
+        className="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3"
+        role="list"
+      >
         {videos.map((v, i) => (
-          <li key={v.href} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 110}ms` }}>
+          <li
+            key={v.href}
+            data-reveal
+            style={{ ["--reveal-delay" as string]: `${(i % 3) * 110}ms` }}
+          >
             <a
               href={v.href}
               target="_blank"
@@ -171,10 +248,20 @@ export function VideoCampaigns({
               aria-label={`${playLabel}: ${v.title}`}
             >
               <div className="media-zoom relative aspect-video overflow-hidden bg-near-black">
-                <Image src={v.poster} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+                <Image
+                  src={v.poster}
+                  alt=""
+                  fill
+                  sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                  className="object-cover"
+                />
                 <span className="absolute inset-0 bg-black/25 transition-colors duration-500 group-hover:bg-black/10" />
                 <span className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/70 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
-                  <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-white" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="ml-0.5 h-4 w-4 fill-white"
+                    aria-hidden="true"
+                  >
                     <path d="M7 4l12 8-12 8z" />
                   </svg>
                 </span>
@@ -206,10 +293,16 @@ export function QuoteBlock({
   resultsLabel?: string;
 }) {
   return (
-    <figure className="rounded-[5px] bg-[#d7f0fa] px-7 py-14 md:px-16 md:py-20" data-reveal>
+    <figure
+      className="rounded-[5px] bg-[#d7f0fa] px-7 py-14 md:px-16 md:py-20"
+      data-reveal
+    >
       <div className="mx-auto max-w-[78rem]">
         <div className="flex gap-6 md:gap-10">
-          <span aria-hidden="true" className="select-none text-[clamp(3.5rem,7vw,6rem)] font-bold leading-[0.7] text-[#3cc1ef]">
+          <span
+            aria-hidden="true"
+            className="select-none text-[clamp(3.5rem,7vw,6rem)] font-bold leading-[0.7] text-[#3cc1ef]"
+          >
             &ldquo;
           </span>
           <div>
@@ -218,7 +311,7 @@ export function QuoteBlock({
                 {flag}
               </p>
             )}
-            <blockquote className="max-w-[34ch] text-[clamp(1.5rem,3vw,2.6rem)] font-bold leading-[1.18] text-black">
+            <blockquote className="max-w-[52ch] text-[clamp(1.5rem,2.7vw,2.3rem)] font-bold leading-[1.22] text-black">
               {quote}
             </blockquote>
             <figcaption className="mt-10">
@@ -233,7 +326,9 @@ export function QuoteBlock({
         {outcomes && outcomes.length > 0 && (
           <div className="mt-14 border-t border-black/15 pt-12">
             {resultsLabel && (
-              <p className="mb-9 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-black/50">{resultsLabel}</p>
+              <p className="mb-9 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-black/50">
+                {resultsLabel}
+              </p>
             )}
             <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-3">
               {outcomes.map((o) => (
@@ -250,7 +345,9 @@ export function QuoteBlock({
                   <dd className="mt-4 max-w-[20ch] text-[clamp(1rem,1.4vw,1.2rem)] font-bold leading-[1.25] text-black">
                     {o.label}
                   </dd>
-                  {o.note && <p className="mt-1.5 text-xs text-black/50">{o.note}</p>}
+                  {o.note && (
+                    <p className="mt-1.5 text-xs text-black/50">{o.note}</p>
+                  )}
                 </div>
               ))}
             </dl>

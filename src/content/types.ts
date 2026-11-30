@@ -62,6 +62,8 @@ export type Project = {
   youtube?: { id: string; title: string; poster: string }[];
   /** Self-hosted campaign film, played from our own origin (no third party). */
   film?: { src: string; poster: string; title: string };
+  /** Lead film at the top of the case study, self-hosted. */
+  leadFilm?: { src: string; preview?: string; poster: string; title: string };
   gallery?: Media[];
   /** Grouped image sets, each laid out to suit its aspect ratio. */
   gallerySets?: { label: string; layout: "stream" | "contain" | "portrait" | "mockup"; items: Media[] }[];
