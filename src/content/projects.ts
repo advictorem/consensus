@@ -23,17 +23,90 @@ export const PROJECTS: Project[] = [
     thumb: { src: "/media/lottery-football-poster.jpg", alt: "California Lottery campaign film: a high-school football scene", position: "50% 40%", video: "/media/lottery-football.mp4" },
     intro:
       "Behind every contribution is a story worth telling. We brought the California Lottery's commitment to public education to life through authentic voices, real classrooms, and a statewide campaign designed to connect communities with the impact of their schools.",
+    tldr: {
+      title: "California Lottery makes school funding personal",
+      summary:
+        "The California Lottery's \u201cYou Play, Schools Win\u201d campaign replaced an abstract funding claim with the people closest to it \u2014 teachers, students and school staff, filmed in their own classrooms and published in English and Spanish across film, print, social and community channels. Statewide market trust rose from 37% to 60%, and Hispanic market trust from 35% to 59%.",
+      bullets: [
+        "An integrated program of campaign films and mini-documentaries, photography, editorial advertising, social-first vertical video and heritage-month graphics.",
+        "Bilingual storytelling built for California's English- and Spanish-speaking audiences.",
+        "Trust figures as reported in the Consensus 2025 capabilities presentation; publish only with accurate attribution and California Lottery approval.",
+      ],
+    },
+    services: ["Integrated Campaign", "Public Awareness", "Creative Storytelling", "Digital Media"],
     challenge:
-      "Californians knew the Lottery existed. Far fewer understood—or believed—that playing contributes to public schools. The campaign had to turn an abstract funding mechanism into something tangible, credible, and personal, across English- and Spanish-speaking audiences statewide.",
+      "Californians knew the Lottery existed. Far fewer understood\u2014or believed\u2014that playing contributes to public schools. The campaign had to turn an abstract funding mechanism into something tangible, credible, and personal, across English- and Spanish-speaking audiences statewide.",
     strategy:
       "Trust is built with specifics. Rather than broad claims, the campaign centered the people closest to the impact: teachers, students, and school communities, telling their stories in their own words and in their own classrooms. Bilingual storytelling ensured the message resonated across California's Hispanic market.",
     execution:
-      "An integrated program spanning 16:9 campaign films and mini-documentaries, photography, graphic assets, social-first vertical video, and campaign messaging—built to live across broadcast, digital, social, and community channels.",
-    vimeo: [{ showcase: "https://vimeo.com/showcase/12364580?video=1217814087", videoId: "1217814087", title: "Mission Education — campaign film" }],
+      "An integrated program spanning 16:9 campaign films and mini-documentaries, photography, graphic assets, social-first vertical video, and campaign messaging\u2014built to live across broadcast, digital, social, and community channels.",
+    impact:
+      "Statewide market trust rose from 37% to 60%, and trust in the Hispanic market from 35% to 59%, alongside directional gains in positive sentiment and play intent. Figures are as reported in the Consensus 2025 capabilities presentation.",
+    youtube: [
+      { id: "YjthhBMQH5Q", title: "You Play, Schools Win! Celebrating 40 Years Together", poster: "/images/work/lottery/yt/YjthhBMQH5Q.jpg" },
+      { id: "6BOGHSQB7Ek", title: "You Play, Schools Win! $46B For California Public Education Since 1985", poster: "/images/work/lottery/yt/6BOGHSQB7Ek.jpg" },
+      { id: "peG8sgF_nSY", title: "You Play, Schools Win: Empowering The Next Generation", poster: "/images/work/lottery/yt/peG8sgF_nSY.jpg" },
+      { id: "-LVBvCosKw4", title: "You Play, Schools Win: El Sol Academy After-School Programming", poster: "/images/work/lottery/yt/-LVBvCosKw4.jpg" },
+      { id: "BEIALWvNhfs", title: "You Play, Schools Win: Robla Elementary School Library", poster: "/images/work/lottery/yt/BEIALWvNhfs.jpg" },
+      { id: "_M8Ulw9bLk0", title: "Tierra Del Sol Middle School: Mentorship Program Funding", poster: "/images/work/lottery/yt/_M8Ulw9bLk0.jpg" },
+      { id: "6lXUl4wXJa0", title: "Burrel Elementary School: Funding Curriculum and Academic Resources", poster: "/images/work/lottery/yt/6lXUl4wXJa0.jpg" },
+      { id: "_4TSs8I-qAc", title: "How Lottery Funding Supports Student Well-being at John Muir Charter School", poster: "/images/work/lottery/yt/_4TSs8I-qAc.jpg" },
+      { id: "x8VIJJQpQmo", title: "Supporting a Safe Learning Environment at Plymouth Elementary", poster: "/images/work/lottery/yt/x8VIJJQpQmo.jpg" },
+      { id: "F-xV5GSLrf8", title: "From School Supplies to Student Success", poster: "/images/work/lottery/yt/F-xV5GSLrf8.jpg" },
+      { id: "x6jVEpMLSD0", title: "Celebrating the Communities That Shape California", poster: "/images/work/lottery/yt/x6jVEpMLSD0.jpg" },
+      { id: "RXSxU4mDxWM", title: "Honoring The Visionaries That Shape Our Communities", poster: "/images/work/lottery/yt/RXSxU4mDxWM.jpg" },
+      { id: "wcjENxNfvM4", title: "Celebrating Diversity – March 2025", poster: "/images/work/lottery/yt/wcjENxNfvM4.jpg" },
+      { id: "kLrr5D8prGE", title: "California Lottery Supports Public Education", poster: "/images/work/lottery/yt/kLrr5D8prGE.jpg" },
+      { id: "DENe6EmwjGo", title: "California Public Schools Win!", poster: "/images/work/lottery/yt/DENe6EmwjGo.jpg" },
+    ],
+    vimeo: [{ showcase: "https://vimeo.com/showcase/12364580?video=1217814087", videoId: "1217814087", title: "Mission Education \u2014 campaign film" }],
+    gallerySets: [
+      {
+        label: "In the classroom",
+        layout: "wide",
+        items: [
+          { src: "/images/work/lottery/ward-elementary-1.jpg", alt: "A teacher and a young student laughing together over a tablet in a classroom" },
+          { src: "/images/work/lottery/price-elementary.jpg", alt: "A student smiling at the camera while working on a tablet at her desk" },
+          { src: "/images/work/lottery/ward-elementary-2.jpg", alt: "A teacher leaning in to help students working on tablets" },
+          { src: "/images/work/lottery/tierra-del-sol.jpg", alt: "A Tierra del Sol staff member walking between students at their laptops" },
+          { src: "/images/work/lottery/dream-academy-faculty.jpg", alt: "Five Dream Academy faculty members with arms outstretched in a classroom" },
+          { src: "/images/work/lottery/el-sol-academy.jpg", alt: "Students in folklorico costume dancing in a school yard" },
+        ],
+      },
+      {
+        label: "Editorial advertising",
+        layout: "square",
+        items: [
+          { src: "/images/work/lottery/ad-jay-mcwilliams.jpg", alt: "Newspaper advertisement: Jay McWilliams, digital art teacher at Alliance Burton Tech High School" },
+          { src: "/images/work/lottery/ad-kevin-way.jpg", alt: "Newspaper advertisement: Kevin Way Jr., film student in the American Sign Language program at Sacramento State University" },
+          { src: "/images/work/lottery/ad-lorie-sims.jpg", alt: "Newspaper advertisement: Lorie Sims, staff ASL/English interpreter at Sacramento State University" },
+        ],
+      },
+      {
+        label: "Heritage and theme months",
+        layout: "tall",
+        items: [
+          { src: "/images/work/lottery/month-black-history.jpg", alt: "California Lottery Black History Month graphic" },
+          { src: "/images/work/lottery/month-womens-history.jpg", alt: "California Lottery Women's History Month graphic" },
+          { src: "/images/work/lottery/month-aapi.jpg", alt: "California Lottery Asian American Pacific Islander Month graphic" },
+          { src: "/images/work/lottery/month-latino-heritage.jpg", alt: "California Lottery Latino Heritage Month graphic" },
+          { src: "/images/work/lottery/month-pride.jpg", alt: "California Lottery Pride Month graphic" },
+        ],
+      },
+      {
+        label: "Student athletics",
+        layout: "portrait",
+        items: [
+          { src: "/images/work/lottery/sport-girls-flag.jpg", alt: "Social graphic: Cabrillo High School girls flag football team, 'The future is flag'" },
+          { src: "/images/work/lottery/sport-boys-football.jpg", alt: "Social graphic: Cabrillo High School football team, 'Equipped for the win'" },
+          { src: "/images/work/lottery/sport-boys-basketball.jpg", alt: "Social graphic: Cabrillo High School basketball team, 'Geared up, game on.'" },
+        ],
+      },
+    ],
     outcomes: [
-      { value: "37→60%", label: "Statewide market trust", note: "Reported in the 2025 capabilities deck" },
-      { value: "35→59%", label: "Hispanic market trust", note: "Reported in the 2025 capabilities deck" },
-      { value: "↑", label: "Positive sentiment and play intent", note: "Directional; figures pending" },
+      { value: "37\u219260%", label: "Statewide market trust", note: "Reported in the 2025 capabilities deck" },
+      { value: "35\u219259%", label: "Hispanic market trust", note: "Reported in the 2025 capabilities deck" },
+      { symbol: "\ud83d\udc4d", value: "Up", label: "Positive sentiment and play intent", note: "Directional; figures pending" },
     ],
     outcomesNote:
       "Results as reported in the Consensus 2025 capabilities presentation. Publish only with accurate attribution and California Lottery approval.",

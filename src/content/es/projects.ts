@@ -2,7 +2,7 @@ import type { Project } from "../types";
 
 export const PROJECTS_ES: Record<
   string,
-  Partial<Pick<Project, "title" | "descriptor" | "tags" | "intro" | "challenge" | "strategy" | "execution" | "outcomes" | "outcomesNote">>
+  Partial<Pick<Project, "title" | "descriptor" | "tags" | "intro" | "tldr" | "services" | "challenge" | "strategy" | "execution" | "impact" | "outcomes" | "outcomesNote" | "gallerySets">>
 > = {
   "california-lottery": {
     title: "Personas reales. Historias reales. Impacto real.",
@@ -10,6 +10,19 @@ export const PROJECTS_ES: Record<
     tags: ["Campaña integrada", "Concientización pública", "Storytelling creativo", "Medios digitales"],
     intro:
       "Detrás de cada contribución hay una historia que vale la pena contar. Dimos vida al compromiso de la California Lottery con la educación pública a través de voces auténticas, aulas reales y una campaña estatal diseñada para conectar a las comunidades con el impacto en sus escuelas.",
+    tldr: {
+      title: "La Lotería de California vuelve personal el financiamiento escolar",
+      summary:
+        "La campaña “You Play, Schools Win” de la California Lottery reemplazó una afirmación abstracta sobre financiamiento con las personas más cercanas a él: maestros, estudiantes y personal escolar, filmados en sus propias aulas y publicados en inglés y español en cine, prensa, redes sociales y canales comunitarios. La confianza del mercado estatal subió del 37% al 60%, y la del mercado hispano del 35% al 59%.",
+      bullets: [
+        "Un programa integrado de películas de campaña y minidocumentales, fotografía, publicidad editorial, video vertical para redes y piezas gráficas de meses conmemorativos.",
+        "Storytelling bilingüe creado para las audiencias de habla inglesa y española de California.",
+        "Cifras de confianza según lo reportado en la presentación de capacidades de Consensus 2025; publicar solo con atribución precisa y aprobación de la California Lottery.",
+      ],
+    },
+    services: ["Campaña integrada", "Concientización pública", "Storytelling creativo", "Medios digitales"],
+    impact:
+      "La confianza del mercado estatal subió del 37% al 60%, y la del mercado hispano del 35% al 59%, junto con avances direccionales en sentimiento positivo e intención de juego. Las cifras son las reportadas en la presentación de capacidades de Consensus 2025.",
     challenge:
       "Los californianos sabían que la Lotería existía. Muchos menos entendían, o creían, que jugar contribuye a las escuelas públicas. La campaña tenía que convertir un mecanismo de financiamiento abstracto en algo tangible, creíble y personal, para audiencias de habla inglesa y española en todo el estado.",
     strategy:
@@ -19,7 +32,7 @@ export const PROJECTS_ES: Record<
     outcomes: [
       { value: "37→60%", label: "Confianza del mercado estatal", note: "Reportado en la presentación de capacidades de 2025" },
       { value: "35→59%", label: "Confianza del mercado hispano", note: "Reportado en la presentación de capacidades de 2025" },
-      { value: "↑", label: "Sentimiento positivo e intención de juego", note: "Direccional; cifras pendientes" },
+      { symbol: "👍", value: "Al alza", label: "Sentimiento positivo e intención de juego", note: "Direccional; cifras pendientes" },
     ],
     outcomesNote:
       "Resultados según lo reportado en la presentación de capacidades 2025 de Consensus. Publicar únicamente con la atribución correcta y la aprobación de la California Lottery.",

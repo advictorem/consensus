@@ -6,7 +6,9 @@ import SectionHeader from "@/components/SectionHeader";
 import ProjectCard from "@/components/ProjectCard";
 import VimeoEmbed from "@/components/VimeoEmbed";
 import FilmPlayer from "@/components/FilmPlayer";
+import YouTubePlayer from "@/components/YouTubePlayer";
 import GhostButton from "@/components/GhostButton";
+import { TldrCard, NarrativeColumns, StatBand, GallerySet } from "@/components/CaseStudyBlocks";
 import { PROJECTS } from "@/content/projects";
 import { getProject, getProjects } from "@/content";
 import { alternates, isLocale, type Locale } from "@/i18n/config";
@@ -31,15 +33,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-function Block({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="grid gap-6 border-t border-white/10 py-12 md:grid-cols-12 md:py-16" data-reveal>
-      <h2 className="display t-h3 md:col-span-4">{label}</h2>
-      <div className="t-body max-w-[60ch] text-white/80 md:col-span-7 md:col-start-6">{children}</div>
-    </div>
-  );
-}
-
 export default async function ProjectPage({ params }: Params) {
   const { slug, locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : "en";
@@ -52,60 +45,112 @@ export default async function ProjectPage({ params }: Params) {
     .filter(Boolean)
     .slice(0, 2);
 
+  // Challenge / Approach / Impact. Execution folds into Approach so the three
+  // read across one band instead of three stacked blocks.
+  const narrative = [
+    p.challenge && { label: ui.common.challenge, body: [p.challenge] },
+    (p.strategy || p.execution) && {
+      label: ui.common.approach,
+      body: [p.strategy, p.execution].filter(Boolean) as string[],
+    },
+    p.impact && { label: ui.common.impact, body: [p.impact] },
+  ].filter(Boolean) as { label: string; body: string[] }[];
+
+  const services = p.services ?? p.tags;
+  const [leadFilm, ...moreFilms] = p.youtube ?? [];
+
   return (
     <>
-      <InteriorHero eyebrow={p.client} lines={p.title.split("\n")} image={p.hero} compact>
-        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2" aria-label={ui.common.disciplines} data-reveal>
-          {p.tags.map((t) => (
-            <li key={t} className="t-label text-white/60">
-              {t}
-            </li>
-          ))}
-        </ul>
-      </InteriorHero>
+      {/* The client is the headline; the campaign line sits under it. */}
+      <InteriorHero eyebrow={ui.common.caseStudy} lines={[p.client]} copy={p.title.replace("\n", " ")} image={p.hero} compact />
 
-      <section className="container-x pt-[clamp(4rem,8vw,7rem)]">
-        <div className="grid gap-10 pb-16 md:grid-cols-12">
-          <p className="t-lead max-w-[48ch] text-white/90 md:col-span-8" data-reveal>
+      <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]">
+        {p.tldr ? (
+          <TldrCard label={ui.common.tldr} tldr={p.tldr} />
+        ) : (
+          <p className="t-lead max-w-[60ch] text-white/90" data-reveal>
             {p.intro}
           </p>
-          <dl className="grid gap-4 self-end md:col-span-3 md:col-start-10">
-            <div>
-              <dt className="t-label text-white/40">{ui.common.client}</dt>
-              <dd className="mt-1">{p.client}</dd>
-            </div>
-            <div>
-              <dt className="t-label text-white/40">{ui.common.disciplines}</dt>
-              <dd className="mt-1 text-white/80">{p.disciplines.map((d) => ui.disciplines[d] ?? d).join(" / ")}</dd>
-            </div>
-          </dl>
-        </div>
-
-        {p.challenge && <Block label={ui.common.challenge}>{p.challenge}</Block>}
-        {p.strategy && <Block label={ui.common.strategyInsight}>{p.strategy}</Block>}
-        {p.execution && <Block label={ui.common.creativeExecution}>{p.execution}</Block>}
+        )}
       </section>
 
+      {leadFilm && (
+        <section className="container-x pt-[clamp(2.5rem,5vw,4rem)]" aria-label={ui.common.campaignVideo}>
+          <YouTubePlayer id={leadFilm.id} title={leadFilm.title} poster={leadFilm.poster} priority />
+        </section>
+      )}
+
+      {narrative.length > 0 && (
+        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]">
+          <NarrativeColumns items={narrative} />
+        </section>
+      )}
+
+      <section className="container-x pt-[clamp(3rem,6vw,5rem)]">
+        <div className="grid gap-8 border-t border-white/12 pt-10 md:grid-cols-12" data-reveal>
+          <div className="md:col-span-3">
+            <p className="t-label text-white/40">{ui.common.client}</p>
+            <p className="t-sub mt-2 text-[1.15rem] text-[#3cc1ef]">{p.client}</p>
+          </div>
+          <div className="md:col-span-8 md:col-start-5">
+            <p className="t-label text-white/40">{ui.common.servicesLabel}</p>
+            <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-2">
+              {services.map((s) => (
+                <li
+                  key={s}
+                  className="rounded-full border border-white/20 px-4 py-2 text-[0.85rem] leading-none text-white/85"
+                >
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {p.outcomes && p.outcomes.length > 0 && (
+        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]" aria-label={ui.common.impact}>
+          <StatBand outcomes={p.outcomes} note={p.outcomesNote} />
+        </section>
+      )}
+
       {p.film && (
-        <section className="container-x py-12" aria-label={ui.common.campaignVideo}>
+        <section className="container-x pt-[clamp(3rem,6vw,5rem)]" aria-label={ui.common.campaignVideo}>
           <FilmPlayer src={p.film.src} poster={p.film.poster} title={p.film.title} />
         </section>
       )}
 
+      {p.gallerySets && p.gallerySets.length > 0 && (
+        <section className="container-x pt-[clamp(2rem,4vw,3.5rem)]">
+          {p.gallerySets.map((g) => (
+            <GallerySet key={g.label} label={g.label} layout={g.layout} items={g.items} />
+          ))}
+        </section>
+      )}
+
+      {moreFilms.length > 0 && (
+        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]" aria-label={ui.common.campaignFilms}>
+          <p className="eyebrow mb-7 text-white/45" data-reveal>
+            {ui.common.campaignFilms}
+          </p>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+            {moreFilms.map((v, i) => (
+              <div key={v.id} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 110}ms` }}>
+                <YouTubePlayer id={v.id} title={v.title} poster={v.poster} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {p.vimeo && p.vimeo.length > 0 && (
-        <section className="container-x py-12" aria-label={ui.common.campaignVideo}>
+        <section className="container-x pt-[clamp(2.5rem,5vw,4rem)]" aria-label={ui.common.campaignVideo}>
           <div className="grid gap-8">
             {p.vimeo.map((v) =>
               v.videoId ? (
                 <VimeoEmbed key={v.videoId} videoId={v.videoId} title={v.title} poster={p.hero.src} />
               ) : (
-                <a
-                  key={v.title}
-                  href={v.showcase}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn self-start"
-                >
+                <a key={v.title} href={v.showcase} target="_blank" rel="noopener noreferrer" className="btn self-start">
                   <span>{v.title}</span>
                 </a>
               ),
@@ -115,7 +160,7 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {p.gallery && p.gallery.length > 0 && (
-        <section className="container-x py-12">
+        <section className="container-x pt-12">
           <div className="grid gap-6 md:grid-cols-12">
             {p.gallery.map((g, i) => (
               <div
@@ -130,29 +175,22 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      {p.outcomes && p.outcomes.length > 0 && (
-        <section className="container-x section-y" aria-labelledby="outcomes">
-          <SectionHeader id="outcomes" eyebrow={ui.common.impact} lines={ui.common.verifiedOutcomes} className="mb-14" />
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-12 border-t border-white/12 pt-12 sm:grid-cols-2 lg:grid-cols-3">
-            {p.outcomes.map((o, i) => (
-              <div key={o.label} data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
-                <dd className="display t-stat gradient-text inline-block pr-[0.05em]">{o.value}</dd>
-                <dt className="t-label mt-4 max-w-[22ch] text-white/60">{o.label}</dt>
-                {o.note && <p className="mt-2 text-xs text-white/35">{o.note}</p>}
-              </div>
-            ))}
-          </dl>
-          {p.outcomesNote && <p className="mt-10 max-w-[70ch] text-xs text-white/40">{p.outcomesNote}</p>}
-        </section>
-      )}
-
       {related.length > 0 && (
-        <section className="container-x section-y border-t border-white/10" aria-labelledby="related">
-          <SectionHeader id="related" eyebrow={ui.common.relatedWork} lines={ui.common.moreFromStudio} className="mb-14" />
-          <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
-            {related.map((r) => (
-              <ProjectCard key={r!.slug} locale={locale} project={r!} aspect="aspect-[4/3]" sizes="(min-width:768px) 50vw, 100vw" />
-            ))}
+        <section className="container-x section-y" aria-label={ui.common.moreWork}>
+          {/* Oversized heading with the tiles pulled up over it, as on the homepage. */}
+          <div className="relative">
+            <h2
+              className="display relative z-0 whitespace-nowrap leading-[0.82]"
+              style={{ fontSize: "clamp(3.6rem, 13vw, 14rem)" }}
+              data-reveal="wipe"
+            >
+              <span className="block">{ui.common.moreWork}</span>
+            </h2>
+            <div className="relative z-10 -mt-[clamp(1.2rem,3.8vw,4.4rem)] grid gap-x-10 gap-y-16 md:grid-cols-2">
+              {related.map((r) => (
+                <ProjectCard key={r!.slug} locale={locale} project={r!} aspect="aspect-[4/3]" sizes="(min-width:768px) 50vw, 100vw" />
+              ))}
+            </div>
           </div>
         </section>
       )}

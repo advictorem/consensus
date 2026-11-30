@@ -39,15 +39,24 @@ export type Project = {
   hero: Media;
   thumb: Media;
   intro: string;
+  /** Summary card at the top of the case study. */
+  tldr?: { title: string; summary: string; bullets: string[] };
+  /** Flat service list shown on the case study, in place of disciplines. */
+  services?: string[];
   challenge?: string;
   strategy?: string;
   execution?: string;
-  outcomes?: { value: string; label: string; note?: string }[];
+  impact?: string;
+  outcomes?: { value: string; label: string; note?: string; symbol?: string }[];
   outcomesNote?: string;
   vimeo?: { showcase?: string; videoId?: string; title: string }[];
+  /** YouTube videos; the first is the lead film. Posters are stored locally. */
+  youtube?: { id: string; title: string; poster: string }[];
   /** Self-hosted campaign film, played from our own origin (no third party). */
   film?: { src: string; poster: string; title: string };
   gallery?: Media[];
+  /** Grouped image sets, each laid out to suit its aspect ratio. */
+  gallerySets?: { label: string; layout: "wide" | "square" | "portrait" | "tall"; items: Media[] }[];
   related?: string[];
   /** Internal: items the client must approve before publishing. */
   approvals?: string[];
