@@ -90,21 +90,20 @@ export default async function ProjectPage({ params }: Params) {
           <p className="t-lead max-w-[46ch] text-white/90 md:col-span-6">{p.intro}</p>
           <div className="grid gap-8 sm:grid-cols-2 md:col-span-5 md:col-start-8">
             <div>
-              <p className="t-label text-white/40">{ui.common.client}</p>
-              <p className="t-sub mt-3 text-[1.15rem] text-[#3cc1ef]">{p.client}</p>
+              <p className="t-label !text-[1.25rem] text-white/40">{ui.common.client}</p>
               {p.clientMark && (
                 <Image
                   src={p.clientMark.src}
                   alt={p.clientMark.alt}
                   width={160}
                   height={195}
-                  className="mt-4 h-auto w-[72px] opacity-90"
+                  className="mt-4 h-auto w-[83px] opacity-90"
                 />
               )}
             </div>
             <div>
-              <p className="t-label text-white/40">{ui.common.servicesLabel}</p>
-              <ul className="mt-3 grid gap-1.5">
+              <p className="t-label !text-[1.25rem] text-white/40">{ui.common.servicesLabel}</p>
+              <ul className="mt-4 grid gap-1.5">
                 {services.map((s) => (
                   <li key={s} className="text-[1rem] leading-snug text-white/85">
                     {s}
@@ -134,21 +133,11 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      {streamItems.length > 0 && <PhotoStream heading={ui.common.fundsInAction} items={streamItems} />}
+      {streamItems.length > 0 && <PhotoStream items={streamItems} />}
 
-      {(containSets.length > 0 || portraitSets.length > 0 || mockupSets.length > 0) && (
-        <section className="container-x">
-          <div className="grid gap-[clamp(4rem,8vw,7rem)]">
-            {containSets.map((g) => (
-              <ContainRow key={g.label} items={g.items} label={g.label} />
-            ))}
-            {portraitSets.map((g) => (
-              <PortraitRow key={g.label} items={g.items} label={g.label} />
-            ))}
-            {mockupSets.map((g) => (
-              <MockupRow key={g.label} item={g.items[0]} label={g.label} />
-            ))}
-          </div>
+      {showcaseFilms.length > 0 && (
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]">
+          <VideoCampaigns heading={ui.common.videoCampaigns} videos={showcaseFilms} playLabel={ui.common.play} />
         </section>
       )}
 
@@ -158,22 +147,34 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
+      {mockupSets.map((g) => (
+        <section key={g.label} className="container-x pt-[clamp(5rem,10vw,9rem)]">
+          <MockupRow item={g.items[0]} label={g.label} />
+        </section>
+      ))}
+
+      {portraitSets.map((g) => (
+        <section key={g.label} className="container-x pt-[clamp(5rem,10vw,9rem)]">
+          <PortraitRow items={g.items} label={g.label} />
+        </section>
+      ))}
+
+      {containSets.map((g) => (
+        <section key={g.label} className="container-x pt-[clamp(5rem,10vw,9rem)]">
+          <ContainRow items={g.items} label={g.label} />
+        </section>
+      ))}
+
       {p.film && (
         <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.campaignVideo}>
           <FilmPlayer src={p.film.src} poster={p.film.poster} title={p.film.title} />
         </section>
       )}
 
-      {showcaseFilms.length > 0 && (
-        <section className="container-x pt-[clamp(5rem,10vw,9rem)]">
-          <VideoCampaigns heading={ui.common.videoCampaigns} videos={showcaseFilms} playLabel={ui.common.play} />
-        </section>
-      )}
-
       {p.siteMockup && (
         <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.siteMockup}>
           <LaptopMockup
-            frame="/images/work/lottery/laptop-frame.png"
+            frame="/images/work/lottery/laptop-mockup.png"
             site={p.siteMockup.shot}
             label={ui.common.siteMockup}
             href={p.siteMockup.href}
@@ -189,8 +190,6 @@ export default async function ProjectPage({ params }: Params) {
             role={p.quote.role}
             org={p.quote.org}
             flag={p.quote.flag}
-            outcomes={p.outcomes}
-            resultsLabel={ui.common.results}
           />
         </section>
       )}

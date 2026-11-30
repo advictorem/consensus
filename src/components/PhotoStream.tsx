@@ -1,18 +1,57 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Media } from "@/content/types";
 import { useUI } from "@/i18n/LocaleProvider";
 
 // Row height and vertical offset per item, cycled. Widths follow from each
-// image's own ratio, which is what keeps the artwork uncropped.
-const HEIGHTS = [340, 250, 420, 300, 380, 230, 360, 290, 400, 270];
-const OFFSETS = [0, 90, -40, 140, 30, 180, -20, 110, 60, 160];
+// image's own ratio, which is what keeps the artwork uncropped; the offsets
+// keep the run off a shared baseline.
+const HEIGHTS = [330, 250, 430, 290, 390, 225, 360, 300, 410, 265];
+const OFFSETS = [0, 120, -50, 185, 40, 230, -25, 150, 70, 205];
 
-export default function PhotoStream({ heading, items }: { heading: string; items: Media[] }) {
+export default function PhotoStream({ items }: { items: Media[] }) {
   const [paused, setPaused] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLUListElement>(null);
   const ui = useUI();
+
+  // Hovering and turning the wheel scrolls the run sideways. Taking manual
+  // control stops the drift so the two don't fight each other.
+  const onWheel = useCallback((e: WheelEvent) => {
+    const el = wrap.current;
+    if (!el) return;
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!delta) return;
+    const max = el.scrollWidth - el.clientWidth;
+    // Only swallow the page scroll while there is somewhere left to go.
+    if ((delta < 0 && el.scrollLeft > 0) || (delta > 0 && el.scrollLeft < max)) {
+      e.preventDefault();
+      setPaused(true);
+      el.scrollLeft += delta;
+    }
+  }, []);
+
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [onWheel]);
+
+  // While the drift runs the track is transformed; once the viewer takes over
+  // we hand scrolling to the container instead.
+  useEffect(() => {
+    const el = wrap.current;
+    const tr = track.current;
+    if (!el || !tr || !paused) return;
+    const m = new DOMMatrixReadOnly(getComputedStyle(tr).transform);
+    if (m.m41) {
+      tr.style.transform = "none";
+      el.scrollLeft = -m.m41;
+    }
+  }, [paused]);
 
   const run = (dup: boolean) =>
     items.map((m, i) => (
@@ -34,16 +73,14 @@ export default function PhotoStream({ heading, items }: { heading: string; items
     ));
 
   return (
-    <section className="relative overflow-hidden py-24 md:py-36" aria-label={heading}>
-      <h2
-        className="display pointer-events-none absolute left-0 top-10 z-0 w-full select-none whitespace-nowrap text-center leading-[0.8] text-white/[0.09]"
-        style={{ fontSize: "clamp(5rem, 17vw, 18rem)" }}
-        aria-hidden="true"
-      >
-        {heading}
-      </h2>
-      <div className="photo-stream-wrap relative z-10">
-        <ul className="photo-stream" style={{ animationPlayState: paused ? "paused" : "running" }} role="list">
+    <section className="relative py-20 md:py-28" aria-label={ui.common.campaignPhotography}>
+      <div ref={wrap} className="photo-stream-wrap relative">
+        <ul
+          ref={track}
+          className="photo-stream"
+          style={{ animationPlayState: paused ? "paused" : "running" }}
+          role="list"
+        >
           {run(false)}
           {run(true)}
         </ul>

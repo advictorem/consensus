@@ -463,38 +463,40 @@ strong, b { font-weight: 700; }
 /* Full-bleed campaign photo stream: masonry-ish run drifting right to left.
    The track holds its items twice and travels -50%, so the loop is seamless. */
 .photo-stream-wrap {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
+.photo-stream-wrap::-webkit-scrollbar { display: none; }
 .photo-stream {
   display: flex;
   width: max-content;
   align-items: flex-start;
   gap: 1.75rem;
-  padding-block: 11rem;
+  padding-block: 14rem;
   will-change: transform;
   animation: photoStream 110s linear infinite;
 }
-.photo-stream-wrap:hover .photo-stream { animation-play-state: paused; }
 @keyframes photoStream {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .photo-stream { animation: none; }
-  .photo-stream-wrap { overflow-x: auto; }
-}
+@media (prefers-reduced-motion: reduce) { .photo-stream { animation: none; } }
 
 /* Laptop mockup: the keyed screen sits over a long screenshot that scrolls.
    The plane is laid out at the frame's native 1920x1080 and scaled to the
    container, so the matrix3d below stays in the coordinate space it was
    solved in. */
-.laptop-stage { aspect-ratio: 1920 / 1080; }
+.laptop-stage { aspect-ratio: 3 / 2; }
 .laptop-plane {
   position: absolute;
   inset: 0;
-  width: 1920px;
-  height: 1080px;
+  width: 1800px;
+  height: 1200px;
   transform-origin: 0 0;
   transform: scale(var(--laptop-scale, 1));
 }
@@ -508,7 +510,7 @@ strong, b { font-weight: 700; }
   transform-origin: 0 0;
   background: #0b0b0b;
   /* Maps the 1440x900 screen onto the laptop's screen quad. */
-  transform: matrix3d(0.598794, -0.087787, 0, 0.000084, 0.126696, 0.599703, 0, 0.000033, 0, 0, 1, 0, 468, 169, 0, 1);
+  transform: matrix3d(0.620139, 0, 0, 0, -0.038246, 0.580191, 0, -0.000041, 0, 0, 1, 0, 492, 235, 0, 1);
 }
 .laptop-scroll { animation: laptopScroll 110s linear infinite alternate; }
 @keyframes laptopScroll {

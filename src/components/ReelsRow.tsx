@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 export type Reel = { title: string; src: string; poster?: string };
 
-const DROP = ["sm:mt-0", "sm:mt-20", "sm:mt-8"];
+const DROP = ["sm:mt-0", "sm:mt-16", "sm:mt-6", "sm:mt-20", "sm:mt-10"];
 
 /** Vertical reel that plays on hover and on keyboard focus, like a feed preview. */
 function HoverReel({ reel }: { reel: Reel }) {
@@ -56,9 +56,14 @@ function HoverReel({ reel }: { reel: Reel }) {
 /** Three vertical social cuts, staggered the way they sit in a feed. */
 export default function ReelsRow({ reels, label }: { reels: Reel[]; label: string }) {
   return (
-    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-3 md:gap-8" role="list" aria-label={label}>
-      {reels.slice(0, 3).map((r, i) => (
-        <li key={r.src} className={DROP[i]} data-reveal style={{ ["--reveal-delay" as string]: `${i * 140}ms` }}>
+    <ul className="mx-auto grid max-w-[64rem] grid-cols-2 gap-5 sm:grid-cols-3 md:gap-7" role="list" aria-label={label}>
+      {reels.map((r, i) => (
+        <li
+          key={r.src}
+          className={DROP[i % DROP.length]}
+          data-reveal
+          style={{ ["--reveal-delay" as string]: `${(i % 3) * 140}ms` }}
+        >
           <HoverReel reel={r} />
         </li>
       ))}
@@ -88,7 +93,7 @@ export function LaptopMockup({
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
-    const fit = () => el.style.setProperty("--laptop-scale", String(el.clientWidth / 1920));
+    const fit = () => el.style.setProperty("--laptop-scale", String(el.clientWidth / 1800));
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
@@ -126,7 +131,7 @@ export function LaptopMockup({
             style={{ animationPlayState: started ? "running" : "paused" }}
           />
         </div>
-        <Image src={frame} alt={label} width={1920} height={1080} sizes="100vw" className="relative z-10 h-full w-full" />
+        <Image src={frame} alt={label} width={1800} height={1200} sizes="100vw" className="relative z-10 h-full w-full" />
       </div>
     </div>
   );

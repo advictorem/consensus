@@ -73,6 +73,8 @@ export const PROJECTS: Project[] = [
       { title: "California Lottery reel", src: "/media/reels/reel1.mp4", poster: "/images/work/lottery/reel1-poster.jpg" },
       { title: "California Lottery reel", src: "/media/reels/reel2.mp4", poster: "/images/work/lottery/reel2-poster.jpg" },
       { title: "California Lottery reel", src: "/media/reels/reel3.mp4", poster: "/images/work/lottery/reel3-poster.jpg" },
+      { title: "California Lottery reel", src: "/media/reels/reel4.mp4", poster: "/images/work/lottery/reel4-poster.jpg" },
+      { title: "California Lottery reel", src: "/media/reels/reel5.mp4", poster: "/images/work/lottery/reel5-poster.jpg" },
     ],
     gallerySets: [
       {
@@ -90,15 +92,6 @@ export const PROJECTS: Project[] = [
           { src: "/images/work/lottery/dream-academy-faculty.jpg", alt: "Five Dream Academy faculty members with arms outstretched in a classroom" },
           { src: "/images/work/lottery/stream-firetech.jpg", alt: "A fire academy captain in front of two engines" },
           { src: "/images/work/lottery/el-sol-academy.jpg", alt: "Students in folklorico costume dancing in a school yard" },
-        ],
-      },
-      {
-        label: "Editorial advertising",
-        layout: "contain",
-        items: [
-          { src: "/images/work/lottery/ad-jay-mcwilliams.jpg", alt: "Newspaper advertisement: Jay McWilliams, digital art teacher at Alliance Burton Tech High School" },
-          { src: "/images/work/lottery/ad-kevin-way.jpg", alt: "Newspaper advertisement: Kevin Way Jr., film student in the American Sign Language program at Sacramento State University" },
-          { src: "/images/work/lottery/ad-lorie-sims.jpg", alt: "Newspaper advertisement: Lorie Sims, staff ASL/English interpreter at Sacramento State University" },
         ],
       },
       {
@@ -136,11 +129,11 @@ export const PROJECTS: Project[] = [
       { symbol: "\ud83d\udc4d", value: "Up", label: "Positive sentiment and play intent", note: "Directional; figures pending" },
     ],
     quote: {
-      // PLACEHOLDER. Deliberately not written as a real statement: this block
-      // is sized for the approved quote and must not ship as-is. See HANDOFF.md.
-      flag: "Placeholder",
+      // Client-supplied wording, attributed to a named public official.
+      // Not yet confirmed by the California Lottery — see HANDOFF.md.
+      flag: "Pending approval",
       text:
-        "[Approved client quote to go here \u2014 roughly 45 to 60 words. This placeholder holds the layout; nothing in it should be read as a statement by the named speaker.]",
+        "Consensus helped us bring clarity and vision to our mission through powerful storytelling and compelling creative. Their ability to capture the real-world impact of Lottery funding on students, educators, and school communities across California has helped us communicate our purpose in a way that is authentic, meaningful, and memorable.",
       name: "Harjinder K. Shergill Chima",
       role: "Director",
       org: "California Lottery",

@@ -3,10 +3,7 @@ import type { Media, Project } from "@/content/types";
 
 /** Renders **bold** spans inside otherwise plain copy. */
 function Rich({ text, emphasis = "body" }: { text: string; emphasis?: "body" | "tldr" }) {
-  const strong =
-    emphasis === "tldr"
-      ? "font-bold text-white text-[1.22em] leading-none"
-      : "font-bold text-white";
+  const strong = emphasis === "tldr" ? "font-bold text-white" : "font-bold text-white";
   return (
     <>
       {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
@@ -35,16 +32,19 @@ export function TldrCard({ label, tldr }: { label: string; tldr: NonNullable<Pro
       <h2 className="mt-8 text-[clamp(1.9rem,3.4vw,3rem)] font-bold leading-[1.1] text-white [text-wrap:balance]">
         {tldr.title}
       </h2>
-      <p className="mt-6 text-[1.1rem] leading-[1.6] text-white/90">
+      {/* Body copy to the supplied spec: Roboto 21px, weight 700, #FFF.
+          Line height is opened to 1.35 — the 21px in the spec is the font
+          size, and matching it exactly would overlap wrapped lines. */}
+      <p className="mt-6 text-[21px] font-bold leading-[1.35] tracking-normal text-white">
         <Rich text={tldr.summary} emphasis="tldr" />
       </p>
       {tldr.bulletsTitle && (
-        <p className="mt-9 text-[1.15rem] font-bold text-white">{tldr.bulletsTitle}</p>
+        <p className="mt-9 text-[21px] font-bold leading-[1.35] text-white">{tldr.bulletsTitle}</p>
       )}
-      <ul className={`grid gap-2.5 ${tldr.bulletsTitle ? "mt-4" : "mt-7"}`}>
+      <ul className={`grid gap-3 ${tldr.bulletsTitle ? "mt-4" : "mt-7"}`}>
         {tldr.bullets.map((b) => (
-          <li key={b} className="flex gap-3 text-[1.02rem] leading-[1.55] text-white/85">
-            <span aria-hidden="true" className="mt-[0.7em] h-[5px] w-[5px] shrink-0 rounded-full bg-white/80" />
+          <li key={b} className="flex gap-3 text-[21px] font-bold leading-[1.35] text-white">
+            <span aria-hidden="true" className="mt-[0.62em] h-[5px] w-[5px] shrink-0 rounded-full bg-white/80" />
             <span>{b}</span>
           </li>
         ))}

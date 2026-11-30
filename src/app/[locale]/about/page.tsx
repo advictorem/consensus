@@ -39,7 +39,7 @@ export default async function AboutPage({ params }: Params) {
       />
 
       <section
-        className="container-x pt-[var(--section)] pb-[clamp(0.5rem,1.5vw,1.25rem)]"
+        className="container-x pt-[var(--section)] pb-[clamp(5rem,11vw,10rem)]"
         aria-labelledby="intro"
       >
         <div className="mx-auto flex max-w-[72rem] flex-col items-center text-center">
