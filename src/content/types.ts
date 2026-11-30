@@ -66,7 +66,7 @@ export type Project = {
   leadFilm?: { src: string; preview?: string; poster: string; title: string };
   gallery?: Media[];
   /** Grouped image sets, each laid out to suit its aspect ratio. */
-  gallerySets?: { label: string; layout: "stream" | "contain" | "portrait" | "mockup"; items: Media[] }[];
+  gallerySets?: { label: string; layout: "stream" | "contain" | "portrait" | "mockup" | "coda"; items: Media[] }[];
   related?: string[];
   /** Internal: items the client must approve before publishing. */
   approvals?: string[];

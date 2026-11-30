@@ -72,6 +72,8 @@ export default async function ProjectPage({ params }: Params) {
   const containSets = sets.filter((g) => g.layout === "contain");
   const portraitSets = sets.filter((g) => g.layout === "portrait");
   const mockupSets = sets.filter((g) => g.layout === "mockup");
+  // Sign-off artwork, placed after the client quote.
+  const codaSets = sets.filter((g) => g.layout === "coda");
   const showcaseFilms = (p.vimeo ?? [])
     .filter((v) => v.poster && v.showcase)
     .slice(0, 6)
@@ -203,6 +205,12 @@ export default async function ProjectPage({ params }: Params) {
           </div>
         </section>
       )}
+
+      {codaSets.map((g) => (
+        <section key={g.label} className="container-x pt-[clamp(5rem,10vw,9rem)]">
+          <MockupRow item={g.items[0]} label={g.label} />
+        </section>
+      ))}
 
       {related.length > 0 && (
         <section className="container-x section-y" aria-label={ui.common.moreWork}>

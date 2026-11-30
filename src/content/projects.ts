@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
       },
       {
         label: "Campaign key art",
-        layout: "mockup",
+        layout: "coda",
         items: [
           { src: "/images/work/lottery/key-art.png", alt: "You Play, Schools Win key art: a sunburst of California educators, students and school staff" },
         ],
