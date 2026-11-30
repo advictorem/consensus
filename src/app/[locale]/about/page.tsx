@@ -28,7 +28,8 @@ export default async function AboutPage({ params }: Params) {
       <InteriorHero
         lines={ABOUT.hero.lines}
         copy={ABOUT.hero.copy}
-        image={{ src: "/images/about/header.jpg", alt: "Long-exposure view of commuters crossing a city street", position: "50% 55%" }}
+        image={{ src: "/media/about-hero-poster.jpg", alt: "Silhouettes of people crossing an urban plaza", position: "50% 50%" }}
+        video={{ src: "/media/about-hero-1080.mp4" }}
       />
 
       <section className="container-x section-y" aria-labelledby="intro">
@@ -43,15 +44,18 @@ export default async function AboutPage({ params }: Params) {
               </p>
             ))}
             {/* Archive photograph, filling the column below the copy. */}
-            <div className="relative mt-10 aspect-[640/401] overflow-hidden bg-near-black" data-reveal="mask">
-              <Image
-                src={ABOUT.intro.image.src}
-                alt={ABOUT.intro.image.alt}
-                fill
-                sizes="(min-width: 1024px) 30vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+            <figure className="mt-10" data-reveal="mask">
+              <div className="relative aspect-[640/401] overflow-hidden bg-near-black">
+                <Image
+                  src={ABOUT.intro.image.src}
+                  alt={ABOUT.intro.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 30vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-3 text-[0.8rem] text-white/45">{ABOUT.intro.image.caption}</figcaption>
+            </figure>
           </div>
         </div>
       </section>

@@ -14,6 +14,7 @@ export const ABOUT_ES: typeof ABOUT = {
     image: {
       src: "/images/about/studio-1986.jpg",
       alt: "Diseñadores en mesas de dibujo y una mesa de luz en los primeros años de la firma",
+      caption: "Oficinas de Consensus, alrededor de 1987",
     },
   },
   pillars: [

@@ -101,7 +101,10 @@ export type TeamMember = {
   bio: string;
   /** Full profile, one string per paragraph, shown in the bio panel. */
   fullBio?: string[];
+  /** Full-length portrait, shown in the bio panel. */
   portrait?: Media;
+  /** Square headshot for the leadership tile; falls back to `portrait`. */
+  tile?: Media;
   linkedin?: string;
   /** Shown in the leadership row on the About page. */
   leadership?: boolean;

@@ -3,7 +3,17 @@
 import { useEffect, useRef } from "react";
 
 /** Muted, looping, inline autoplay video (pauses off-screen, static under reduced motion). */
-export default function AutoplayVideo({ src, poster, className = "" }: { src: string; poster?: string; className?: string }) {
+export default function AutoplayVideo({
+  src,
+  poster,
+  className = "",
+  style,
+}: {
+  src: string;
+  poster?: string;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -15,5 +25,18 @@ export default function AutoplayVideo({ src, poster, className = "" }: { src: st
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true" className={className} />;
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-hidden="true"
+      className={className}
+      style={style}
+    />
+  );
 }

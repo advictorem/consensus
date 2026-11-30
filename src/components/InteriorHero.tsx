@@ -1,14 +1,18 @@
 import Image from "next/image";
 import AnimatedHeading from "./AnimatedHeading";
 import Parallax from "./Parallax";
+import AutoplayVideo from "./AutoplayVideo";
 
 export type HeroImage = { src: string; alt: string; position?: string };
+/** Background film; `image.src` is used as its poster. */
+export type HeroVideo = { src: string; srcSmall?: string };
 
 export default function InteriorHero({
   eyebrow,
   lines,
   copy,
   image,
+  video,
   compact = false,
   children,
 }: {
@@ -16,6 +20,7 @@ export default function InteriorHero({
   lines: string[];
   copy?: string;
   image: HeroImage;
+  video?: HeroVideo;
   compact?: boolean;
   children?: React.ReactNode;
 }) {
@@ -26,15 +31,24 @@ export default function InteriorHero({
       } items-end`}
     >
       <Parallax className="absolute inset-0 -z-20" strength={0.18}>
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: image.position ?? "center" }}
-        />
+        {video ? (
+          <AutoplayVideo
+            src={video.src}
+            poster={image.src}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: image.position ?? "center" }}
+          />
+        ) : (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: image.position ?? "center" }}
+          />
+        )}
       </Parallax>
       {/* 30% black overlay + grounding gradient for text safety */}
       <div className="absolute inset-0 -z-10 bg-black/30" />

@@ -13,6 +13,7 @@ export const ABOUT = {
     image: {
       src: "/images/about/studio-1986.jpg",
       alt: "Designers at drafting tables and a light table in the firm's early years",
+      caption: "Consensus offices circa 1987",
     },
   },
   pillars: [
