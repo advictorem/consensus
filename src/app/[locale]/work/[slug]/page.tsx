@@ -12,10 +12,13 @@ import {
   NarrativeColumns,
   StatBand,
   PhotoStream,
-  ReelsRow,
+  ContainRow,
+  PortraitRow,
+  MockupRow,
   VideoCampaigns,
   QuoteBlock,
 } from "@/components/CaseStudyBlocks";
+import ReelEmbeds from "@/components/ReelEmbeds";
 import { PROJECTS } from "@/content/projects";
 import { getProject, getProjects } from "@/content";
 import { alternates, isLocale, type Locale } from "@/i18n/config";
@@ -65,11 +68,11 @@ export default async function ProjectPage({ params }: Params) {
 
   const services = p.services ?? p.tags;
   const [leadFilm] = p.youtube ?? [];
-  // The social cuts run as their own staggered row; everything else drifts
-  // past in the stream.
   const sets = p.gallerySets ?? [];
-  const reels = sets.find((g) => g.layout === "portrait")?.items ?? [];
-  const streamItems = sets.filter((g) => g.layout !== "portrait").flatMap((g) => g.items);
+  const streamItems = sets.filter((g) => g.layout === "stream").flatMap((g) => g.items);
+  const containSets = sets.filter((g) => g.layout === "contain");
+  const portraitSets = sets.filter((g) => g.layout === "portrait");
+  const mockupSets = sets.filter((g) => g.layout === "mockup");
   const showcaseFilms = (p.vimeo ?? [])
     .filter((v) => v.poster && v.showcase)
     .slice(0, 6)
@@ -121,16 +124,32 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {p.outcomes && p.outcomes.length > 0 && (
-        <section className="pt-[clamp(3.5rem,7vw,6rem)]" aria-label={ui.common.impact}>
-          <StatBand outcomes={p.outcomes} note={p.outcomesNote} />
+        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]" aria-label={ui.common.impact}>
+          <StatBand outcomes={p.outcomes} />
         </section>
       )}
 
       {streamItems.length > 0 && <PhotoStream heading={ui.common.fundsInAction} items={streamItems} />}
 
-      {reels.length > 0 && (
-        <section className="container-x pt-[clamp(1rem,2vw,2rem)]">
-          <ReelsRow items={reels} label={ui.common.socialCuts} />
+      {(containSets.length > 0 || portraitSets.length > 0 || mockupSets.length > 0) && (
+        <section className="container-x">
+          <div className="grid gap-[clamp(3rem,6vw,5rem)]">
+            {containSets.map((g) => (
+              <ContainRow key={g.label} items={g.items} label={g.label} />
+            ))}
+            {portraitSets.map((g) => (
+              <PortraitRow key={g.label} items={g.items} label={g.label} />
+            ))}
+            {mockupSets.map((g) => (
+              <MockupRow key={g.label} item={g.items[0]} label={g.label} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {p.reels && p.reels.length > 0 && (
+        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]">
+          <ReelEmbeds reels={p.reels} label={ui.common.socialCuts} />
         </section>
       )}
 

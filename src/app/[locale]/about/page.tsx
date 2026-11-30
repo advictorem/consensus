@@ -42,15 +42,13 @@ export default async function AboutPage({ params }: Params) {
         className="container-x pt-[var(--section)] pb-[clamp(0.5rem,1.5vw,1.25rem)]"
         aria-labelledby="intro"
       >
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <SectionHeader id="intro" lines={ABOUT.intro.lines} />
-          </div>
-          <div className="lg:col-span-4 lg:pt-[12%]">
+        <div className="mx-auto flex max-w-[72rem] flex-col items-center text-center">
+          <SectionHeader id="intro" lines={ABOUT.intro.lines} className="flex flex-col items-center" headingClassName="text-center" />
+          <div className="mt-10 max-w-[58rem]">
             {ABOUT.intro.paragraphs.map((p, i) => (
               <p
                 key={i}
-                className={`t-body text-white/80 ${i ? "mt-6" : ""}`}
+                className={`text-[clamp(1.15rem,1.9vw,1.6rem)] leading-[1.5] text-white/80 ${i ? "mt-6" : ""}`}
                 data-reveal
                 style={{ ["--reveal-delay" as string]: `${i * 120}ms` }}
               >

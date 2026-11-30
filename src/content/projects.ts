@@ -67,22 +67,32 @@ export const PROJECTS: Project[] = [
       { showcase: "https://vimeo.com/showcase/12364580?video=1226412168", videoId: "1226412168", title: "Sacramento State \u2014 Michael Nguyen", poster: "/images/work/lottery/vimeo/1226412168.jpg" },
       { showcase: "https://vimeo.com/showcase/12364580?video=1229215831", videoId: "1229215831", title: "Sacramento State \u2014 CBS media event sizzle", poster: "/images/work/lottery/vimeo/1229215831.jpg" },
     ],
+    reels: [
+      { url: "https://www.instagram.com/reel/DgNfXDCOp_j/", title: "California Lottery reel" },
+      { url: "https://www.instagram.com/reel/DgIV_fkDcil/", title: "California Lottery reel" },
+      { url: "https://www.instagram.com/reel/DfC0mAYEXyx/", title: "California Lottery reel" },
+    ],
     gallerySets: [
       {
-        label: "In the classroom",
-        layout: "wide",
+        label: "Funds in action",
+        layout: "stream",
         items: [
           { src: "/images/work/lottery/ward-elementary-1.jpg", alt: "A teacher and a young student laughing together over a tablet in a classroom" },
+          { src: "/images/work/lottery/stream-molecules.jpg", alt: "Children outdoors on the grass building molecular models" },
           { src: "/images/work/lottery/price-elementary.jpg", alt: "A student smiling at the camera while working on a tablet at her desk" },
+          { src: "/images/work/lottery/stream-culinary.jpg", alt: "A culinary student in chef's whites in a teaching kitchen" },
           { src: "/images/work/lottery/ward-elementary-2.jpg", alt: "A teacher leaning in to help students working on tablets" },
+          { src: "/images/work/lottery/stream-automotive.jpg", alt: "An automotive instructor in a college teaching garage" },
           { src: "/images/work/lottery/tierra-del-sol.jpg", alt: "A Tierra del Sol staff member walking between students at their laptops" },
+          { src: "/images/work/lottery/stream-symphony.jpg", alt: "A conductor leading a student symphony in rehearsal" },
           { src: "/images/work/lottery/dream-academy-faculty.jpg", alt: "Five Dream Academy faculty members with arms outstretched in a classroom" },
+          { src: "/images/work/lottery/stream-firetech.jpg", alt: "A fire academy captain in front of two engines" },
           { src: "/images/work/lottery/el-sol-academy.jpg", alt: "Students in folklorico costume dancing in a school yard" },
         ],
       },
       {
         label: "Editorial advertising",
-        layout: "square",
+        layout: "contain",
         items: [
           { src: "/images/work/lottery/ad-jay-mcwilliams.jpg", alt: "Newspaper advertisement: Jay McWilliams, digital art teacher at Alliance Burton Tech High School" },
           { src: "/images/work/lottery/ad-kevin-way.jpg", alt: "Newspaper advertisement: Kevin Way Jr., film student in the American Sign Language program at Sacramento State University" },
@@ -91,7 +101,7 @@ export const PROJECTS: Project[] = [
       },
       {
         label: "Heritage and theme months",
-        layout: "tall",
+        layout: "contain",
         items: [
           { src: "/images/work/lottery/month-black-history.jpg", alt: "California Lottery Black History Month graphic" },
           { src: "/images/work/lottery/month-womens-history.jpg", alt: "California Lottery Women's History Month graphic" },
@@ -101,12 +111,23 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
-        label: "Student athletics",
+        label: "Testimonial graphics",
         layout: "portrait",
         items: [
-          { src: "/images/work/lottery/sport-girls-flag.jpg", alt: "Social graphic: Cabrillo High School girls flag football team, 'The future is flag'" },
-          { src: "/images/work/lottery/sport-boys-football.jpg", alt: "Social graphic: Cabrillo High School football team, 'Equipped for the win'" },
-          { src: "/images/work/lottery/sport-boys-basketball.jpg", alt: "Social graphic: Cabrillo High School basketball team, 'Geared up, game on.'" },
+          { src: "/images/work/lottery/testimonials/lorie-sims.jpg", alt: "Testimonial graphic: Lorie Sims, Staff American Sign Language/English Interpreter, Sacramento State University" },
+          { src: "/images/work/lottery/testimonials/greg-perez.jpg", alt: "Testimonial graphic: Greg Perez, Community Outreach Coordinator, Alliance Burton Tech High School" },
+          { src: "/images/work/lottery/testimonials/tonette-steeb.jpg", alt: "Testimonial graphic: Tonette Steeb, Director of Dental Hygiene, Diablo Valley College" },
+          { src: "/images/work/lottery/testimonials/evelyn-serrano-es.jpg", alt: "Spanish testimonial graphic: Evelyn Serrano, Directora de Integracion de las Artes, CalCreative Learning Academy" },
+          { src: "/images/work/lottery/testimonials/lourdes-guzman-es.jpg", alt: "Spanish testimonial graphic: Lourdes Guzman, Maestra de arte, Ballington Academy" },
+          { src: "/images/work/lottery/testimonials/cassandra-valenzuela-es.jpg", alt: "Spanish testimonial graphic: Cassandra Valenzuela, Administradora, Ballington Academy" },
+          { src: "/images/work/lottery/testimonials/supplies-es.jpg", alt: "Spanish campaign graphic: Equipado para el exito, a backpack of school supplies" },
+        ],
+      },
+      {
+        label: "Out of home",
+        layout: "mockup",
+        items: [
+          { src: "/images/work/lottery/poster-mockup.jpg", alt: "Three You Play, Schools Win student-athletics posters displayed on street furniture" },
         ],
       },
     ],
@@ -125,8 +146,6 @@ export const PROJECTS: Project[] = [
       role: "Director",
       org: "California Lottery",
     },
-    outcomesNote:
-      "Results as reported in the Consensus 2025 capabilities presentation. Publish only with accurate attribution and California Lottery approval.",
     related: ["hollywood-bowl", "imagine-town-center"],
     approvals: ["Client approval of published results", "Confirm campaign dates and scope"],
   },

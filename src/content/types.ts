@@ -50,6 +50,8 @@ export type Project = {
   outcomes?: { value: string; label: string; note?: string; symbol?: string }[];
   outcomesNote?: string;
   vimeo?: { showcase?: string; videoId?: string; title: string; poster?: string }[];
+  /** Instagram reels, embedded on the case study. */
+  reels?: { url: string; title: string }[];
   /** Pull quote. `flag` marks copy that is a placeholder, not a real statement. */
   quote?: { text: string; name: string; role: string; org: string; flag?: string };
   /** YouTube videos; the first is the lead film. Posters are stored locally. */
@@ -58,7 +60,7 @@ export type Project = {
   film?: { src: string; poster: string; title: string };
   gallery?: Media[];
   /** Grouped image sets, each laid out to suit its aspect ratio. */
-  gallerySets?: { label: string; layout: "wide" | "square" | "portrait" | "tall"; items: Media[] }[];
+  gallerySets?: { label: string; layout: "stream" | "contain" | "portrait" | "mockup"; items: Media[] }[];
   related?: string[];
   /** Internal: items the client must approve before publishing. */
   approvals?: string[];

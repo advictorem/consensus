@@ -24,14 +24,14 @@ function Rich({ text }: { text: string }) {
  */
 export function TldrCard({ label, tldr }: { label: string; tldr: NonNullable<Project["tldr"]> }) {
   return (
-    <div className="rounded-[28px] bg-[#754179] p-8 md:p-14" data-reveal>
+    <div className="mx-auto max-w-[62rem] rounded-[28px] bg-[#754179] p-8 md:p-12" data-reveal>
       <p className="inline-block rounded-md bg-black px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white">
         {label}
       </p>
       <h2 className="mt-8 text-[clamp(1.9rem,3.4vw,3rem)] font-bold leading-[1.1] text-white [text-wrap:balance]">
         {tldr.title}
       </h2>
-      <p className="mt-6 max-w-[80ch] text-[1.05rem] leading-[1.6] text-white/90">{tldr.summary}</p>
+      <p className="mt-6 text-[1.05rem] leading-[1.6] text-white/90">{tldr.summary}</p>
       <ul className="mt-7 grid gap-2.5">
         {tldr.bullets.map((b) => (
           <li key={b} className="flex gap-3 text-[1.02rem] leading-[1.55] text-white/90">
@@ -65,27 +65,27 @@ export function NarrativeColumns({ items }: { items: { label: string; body: stri
 }
 
 /** Results band: oversized figures on a brand field, divided by hairlines. */
-export function StatBand({ outcomes, note }: { outcomes: NonNullable<Project["outcomes"]>; note?: string }) {
+export function StatBand({ outcomes }: { outcomes: NonNullable<Project["outcomes"]> }) {
   return (
-    <div data-reveal>
-      <div className="grid divide-y divide-white/25 border-y border-white/25 bg-[#9e479b] md:grid-cols-3 md:divide-x md:divide-y-0">
-        {outcomes.map((o) => (
-          <div key={o.label} className="px-7 py-12 md:px-9 md:py-16">
-            <p className="display flex items-baseline gap-2 text-[clamp(3.2rem,6.4vw,6rem)] leading-[0.85] text-white">
-              {o.symbol ? (
-                <span aria-hidden="true" className="not-italic">
-                  {o.symbol}
-                </span>
-              ) : (
-                o.value
-              )}
-            </p>
-            <p className="t-sub mt-6 max-w-[20ch] text-[1.05rem] leading-tight text-white md:text-[1.15rem]">{o.label}</p>
-            {o.note && <p className="mt-2 text-xs text-white/70">{o.note}</p>}
-          </div>
-        ))}
-      </div>
-      {note && <p className="container-x mt-6 max-w-[80ch] text-xs text-white/40">{note}</p>}
+    <div
+      className="mx-auto grid max-w-[62rem] divide-y divide-white/25 overflow-hidden rounded-[28px] bg-[#9e479b] md:grid-cols-3 md:divide-x md:divide-y-0"
+      data-reveal
+    >
+      {outcomes.map((o) => (
+        <div key={o.label} className="px-7 py-11 md:px-8 md:py-14">
+          <p className="display text-[clamp(3rem,5.4vw,4.6rem)] leading-[0.85] text-white">
+            {o.symbol ? (
+              <span aria-hidden="true" className="not-italic">
+                {o.symbol}
+              </span>
+            ) : (
+              o.value
+            )}
+          </p>
+          <p className="mt-5 max-w-[18ch] text-[clamp(1.15rem,1.7vw,1.5rem)] font-bold leading-[1.15] text-white">{o.label}</p>
+          {o.note && <p className="mt-2 text-xs text-white/70">{o.note}</p>}
+        </div>
+      ))}
     </div>
   );
 }
@@ -139,19 +139,60 @@ export function PhotoStream({ heading, items }: { heading: string; items: Media[
   );
 }
 
-/** Three social cuts, staggered the way they sit in a feed. */
-export function ReelsRow({ items, label }: { items: Media[]; label: string }) {
-  const DROP = ["md:mt-0", "md:mt-24", "md:mt-10"];
+/** A row of artwork shown whole, never cropped. */
+export function ContainRow({ items, label }: { items: Media[]; label: string }) {
+  const cols = items.length >= 5 ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-3";
   return (
-    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-3 md:gap-8" role="list" aria-label={label}>
-      {items.slice(0, 3).map((m, i) => (
-        <li key={m.src} className={DROP[i]} data-reveal style={{ ["--reveal-delay" as string]: `${i * 140}ms` }}>
-          <div className="media-zoom relative aspect-[4/5] overflow-hidden rounded-2xl bg-near-black">
-            <Image src={m.src} alt={m.alt} fill sizes="(min-width:640px) 32vw, 100vw" className="object-cover" />
-          </div>
+    <ul className={`grid grid-cols-2 gap-4 md:gap-6 ${cols}`} role="list" aria-label={label}>
+      {items.map((m, i) => (
+        <li key={m.src} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 5) * 110}ms` }}>
+          <Image
+            src={m.src}
+            alt={m.alt}
+            width={1400}
+            height={1400}
+            sizes="(min-width:1024px) 20vw, (min-width:640px) 33vw, 50vw"
+            className="h-auto w-full"
+          />
         </li>
       ))}
     </ul>
+  );
+}
+
+/** 4:5 social graphics, shown whole. */
+export function PortraitRow({ items, label }: { items: Media[]; label: string }) {
+  return (
+    <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6" role="list" aria-label={label}>
+      {items.map((m, i) => (
+        <li key={m.src} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 4) * 110}ms` }}>
+          <Image
+            src={m.src}
+            alt={m.alt}
+            width={1080}
+            height={1350}
+            sizes="(min-width:768px) 25vw, 50vw"
+            className="h-auto w-full"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A single environmental mockup, shown full width. */
+export function MockupRow({ item, label }: { item: Media; label: string }) {
+  return (
+    <div data-reveal aria-label={label}>
+      <Image
+        src={item.src}
+        alt={item.alt}
+        width={1800}
+        height={1350}
+        sizes="100vw"
+        className="h-auto w-full"
+      />
+    </div>
   );
 }
 
@@ -193,7 +234,6 @@ export function VideoCampaigns({
                   </svg>
                 </span>
               </div>
-              <p className="t-sub mt-4 text-[1rem] leading-snug text-white/85">{v.title}</p>
             </a>
           </li>
         ))}
