@@ -1,7 +1,7 @@
 export const HOME = {
   hero: {
     lines: ["Make meaning.", "Move people."],
-    copy: "We bring strategy, creativity, and technology together to tell stories that connect people, build trust, and inspire action.",
+    copy: "We bring strategy, communication, and creativity together to tell stories that connect people, build trust, and inspire action.",
     primary: { label: "Explore our work", href: "#work" },
   },
   who: {
@@ -21,7 +21,7 @@ export const HOME = {
     eyebrow: "What we do",
     lines: ["Big thinking.", "Real-world impact."],
     intro:
-      "The best communications don't live in silos. We connect insight, strategy, creativity, and technology to meet people where they are—and move them toward what matters.",
+      "Great communication demands bold creativity. We combine strategic insight with inventive storytelling and creative execution to break through the noise, shape perceptions, and turn meaningful connections into measurable impact.",
     cta: { label: "Explore our capabilities", href: "/what-we-do" },
   },
   clients: {

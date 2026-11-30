@@ -73,8 +73,9 @@ export default async function HomePage({ params }: Params) {
       </section>
 
       {/* 05 — Clients */}
-      <section className="container-x section-y" aria-labelledby="clients">
-        <h2 id="clients" className="display mb-16 text-center text-[clamp(2.75rem,8vw,110px)] leading-[0.9]" data-reveal="wipe">
+      {/* The marquee runs full-bleed, so only the heading sits in the grid. */}
+      <section className="section-y" aria-labelledby="clients">
+        <h2 id="clients" className="container-x display mb-16 text-center text-[clamp(2.75rem,8vw,110px)] leading-[0.9]" data-reveal="wipe">
           <span className="block">{HOME.clients.label}</span>
         </h2>
         <ClientLogoGrid logos={CLIENT_LOGOS} locale={locale} />

@@ -3,7 +3,7 @@ import { HOME } from "../home";
 export const HOME_ES: typeof HOME = {
   hero: {
     lines: ["Crear sentido.", "Mover a las personas."],
-    copy: "Unimos estrategia, creatividad y tecnología para contar historias que conectan a las personas, generan confianza e inspiran a la acción.",
+    copy: "Unimos estrategia, comunicación y creatividad para contar historias que conectan a las personas, generan confianza e inspiran a la acción.",
     primary: { label: "Explora nuestro trabajo", href: "#work" },
   },
   who: {
@@ -22,7 +22,7 @@ export const HOME_ES: typeof HOME = {
     eyebrow: "Qué hacemos",
     lines: ["Pensamiento en grande.", "Impacto en el mundo real."],
     intro:
-      "Las mejores comunicaciones no viven en compartimentos aislados. Conectamos conocimiento, estrategia, creatividad y tecnología para encontrar a las personas donde están, y llevarlas hacia lo que importa.",
+      "La gran comunicación exige creatividad audaz. Combinamos el conocimiento estratégico con narrativas inventivas y una ejecución creativa para abrirnos paso entre el ruido, moldear percepciones y convertir conexiones significativas en impacto medible.",
     cta: { label: "Explore nuestras capacidades", href: "/what-we-do" },
   },
   clients: {
