@@ -52,6 +52,8 @@ _Build date: 2 November 2026 · Branch: `develop`_
 - **Interior heroes**: full-bleed LA photography, 30% black overlay, subtle vertical parallax on desktop only (disabled on mobile / reduced motion).
 - **Header**: transparent over hero → translucent black after scroll; active page indicator; full-screen mobile menu with staggered entrance.
 - **Capabilities accordion**, **portfolio image zoom**, **logo hover**, **location panel hover**, **footer "LET'S TALK." gradient hover**.
+- **Doodle underlines in the client quote** (`DOODLES` in `CaseStudyBlocks.tsx`, `.doodle-word` / `.doodle-line` in `globals.css`): phrases listed in `quote.underline` get a hand-drawn stroke in `#c2365e` that draws itself in on reveal (`stroke-dashoffset`, staggered). Each word carries its own stroke so phrases still wrap on narrow screens; every path spans the full box and starts and ends at the same height so the segments butt into one line. `vector-effect: non-scaling-stroke` is deliberately **not** used — under heavy horizontal stretch Chromium miscomputes the dash pattern and the line breaks up. Static under reduced motion.
+- **Open quote mark** (`QuoteMark.tsx`): the glyph from the supplied artwork, traced to a path so the shape matches exactly, sized 10% larger than the Roboto `&ldquo;` it replaced (which inked 34px wide at the 96px top of its clamp). Colour `#ad87d4`, taken from the artwork — see §6.
 - GSAP is installed (`gsap`, `@gsap/react`) but not yet required — everything shipped runs on native CSS + small rAF hooks, which keeps the bundle small. Use GSAP/ScrollTrigger for any future pinned or scrubbed sequences.
 
 ## 4. Integrated assets
@@ -98,6 +100,7 @@ _Build date: 2 November 2026 · Branch: `develop`_
 8. **Northern California** — presented as "regional presence", not an office. No street addresses are shown (per brief); the current site lists 3500 W Olive Ave, Suite 300, Burbank.
 9. **Certifications** (4× SBE, 1× LSBE on the current site) are not yet on the new site — worth adding to About or the footer if still current.
 10. **Sector taxonomy** — the current site's seven industries (Construction, Education, Energy/Water, Public Facilities, Real Estate & Land Use, Remediation, Transportation) were mapped onto the brief's seven sectors. Six verified case studies from the live site (Expo Line Phase 2, West LA VA, Tule Wind, Burbank Town Center, Crespi Carmelite, Honeywell) were added so no sector is empty.
+11. **Quote-mark colour** — the supplied artwork shows the open quote in `#ad87d4` (purple), on the pale pink of the TikTok reference. The traced mark uses that purple exactly, sitting on the pale cyan `#d7f0fa` panel specified earlier. Say the word if you'd rather it picked up the panel's cyan (`#3cc1ef`) or the brand purple (`#9E479B`).
 
 ## 7. Local development
 

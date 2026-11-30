@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Media, Project } from "@/content/types";
+import QuoteMark from "./QuoteMark";
 
 /** Renders **bold** spans inside otherwise plain copy. */
 function Rich({
@@ -274,6 +275,86 @@ export function VideoCampaigns({
   );
 }
 
+/**
+ * Hand-drawn underline strokes. Three variants so repeated underlines in one
+ * quote don't read as a repeated stamp; each is stretched to the width of the
+ * phrase it sits under and keeps a constant stroke weight while doing so.
+ * They draw themselves in when the quote reveals (CSS in globals.css).
+ */
+/**
+ * Every stroke spans the full box and starts and ends at the same height, so
+ * the per-word segments of a multi-word phrase butt together into one line.
+ */
+const DOODLES = [
+  // Single sweep that rides up through the middle.
+  ["M0,14.4C26,10 60,8.8 98,10.6C132,12.2 166,16.2 200,14.4"],
+  // Two passes, the second riding under the first.
+  [
+    "M0,9.6C28,5.6 62,4.8 100,6.4C134,7.8 168,11.4 200,9.6",
+    "M0,20.4C32,17.6 68,16.8 104,17.8C140,18.8 172,21.2 200,20.4",
+  ],
+  // Looser sweep that dips first, then lifts.
+  ["M0,14C26,16.8 60,17.6 100,15.8C136,14.2 168,11.6 200,14"],
+];
+
+/**
+ * A phrase in the quote with a doodle underline drawn beneath it. Each word
+ * carries its own stroke so the phrase still wraps normally on a narrow
+ * screen; the stroke of every word but the last runs on past its right edge
+ * to bridge the space, so on one line the phrase reads as a single sweep.
+ */
+function Underlined({ text, index }: { text: string; index: number }) {
+  const paths = DOODLES[index % DOODLES.length];
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((word, w) => (
+        <span key={`${word}-${w}`}>
+          {w > 0 && " "}
+          <span
+            className={`doodle-word${w < words.length - 1 ? " doodle-word--join" : ""}`}
+          >
+            {word}
+            <svg
+              className="doodle-line"
+              viewBox="0 0 200 24"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+              style={{
+                ["--doodle-delay" as string]: `${500 + index * 260 + w * 110}ms`,
+              }}
+            >
+              {paths.map((d) => (
+                <path key={d} d={d} pathLength="1" />
+              ))}
+            </svg>
+          </span>
+        </span>
+      ))}
+    </>
+  );
+}
+
+/**
+ * Splits the quotation on the phrases to underline and wraps each one.
+ * Matching is case-insensitive so content can name a phrase the way it reads
+ * in prose ("Clarity") regardless of where it falls in a sentence.
+ */
+function underlinePhrases(text: string, phrases: string[]) {
+  if (phrases.length === 0) return text;
+  const escaped = phrases
+    .map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+  const re = new RegExp(`(${escaped})`, "gi");
+  let hit = -1;
+  return text.split(re).map((part, i) => {
+    if (i % 2 === 0) return part;
+    hit += 1;
+    return <Underlined key={i} text={part} index={hit} />;
+  });
+}
+
 /** Pull quote on a pale cyan field, with the campaign's results beneath it. */
 export function QuoteBlock({
   quote,
@@ -281,6 +362,7 @@ export function QuoteBlock({
   role,
   org,
   flag,
+  underline = [],
   outcomes,
   resultsLabel,
 }: {
@@ -289,6 +371,8 @@ export function QuoteBlock({
   role: string;
   org: string;
   flag?: string;
+  /** Phrases in the quotation to mark with an animated doodle underline. */
+  underline?: string[];
   outcomes?: Project["outcomes"];
   resultsLabel?: string;
 }) {
@@ -299,12 +383,9 @@ export function QuoteBlock({
     >
       <div className="mx-auto max-w-[78rem]">
         <div className="flex gap-6 md:gap-10">
-          <span
-            aria-hidden="true"
-            className="select-none text-[clamp(3.5rem,7vw,6rem)] font-bold leading-[0.7] text-[#3cc1ef]"
-          >
-            &ldquo;
-          </span>
+          {/* Traced from the supplied artwork, 10% larger than the glyph it
+              replaces (which inked 34px wide at the 96px top of its clamp). */}
+          <QuoteMark className="mt-[0.45em] h-auto w-[clamp(1.37rem,2.73vw,2.34rem)] shrink-0 self-start text-[#ad87d4]" />
           <div>
             {flag && (
               <p className="mb-6 inline-block rounded-[5px] bg-black px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-white">
@@ -312,7 +393,7 @@ export function QuoteBlock({
               </p>
             )}
             <blockquote className="max-w-[52ch] text-[clamp(1.5rem,2.7vw,2.3rem)] font-bold leading-[1.22] text-black">
-              {quote}
+              {underlinePhrases(quote, underline)}
             </blockquote>
             <figcaption className="mt-10">
               <p className="text-[1.05rem] font-bold text-[#c2365e]">

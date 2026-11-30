@@ -186,6 +186,7 @@ export default async function ProjectPage({ params }: Params) {
             role={p.quote.role}
             org={p.quote.org}
             flag={p.quote.flag}
+            underline={p.quote.underline}
           />
         </section>
       )}

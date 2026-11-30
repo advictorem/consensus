@@ -57,7 +57,15 @@ export type Project = {
   /** Scrolling site shot shown inside the laptop mockup. */
   siteMockup?: { shot: string; href?: string };
   /** Pull quote. `flag` marks copy that is a placeholder, not a real statement. */
-  quote?: { text: string; name: string; role: string; org: string; flag?: string };
+  quote?: {
+    text: string;
+    name: string;
+    role: string;
+    org: string;
+    flag?: string;
+    /** Phrases inside `text` to mark with an animated doodle underline. */
+    underline?: string[];
+  };
   /** YouTube videos; the first is the lead film. Posters are stored locally. */
   youtube?: { id: string; title: string; poster: string }[];
   /** Self-hosted campaign film, played from our own origin (no third party). */
