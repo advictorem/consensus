@@ -4,7 +4,7 @@ export const ABOUT = {
     copy: "Four decades of experience. One belief in the power of people.",
   },
   intro: {
-    lines: ["We believe in", "the power of", "connection."],
+    lines: ["We believe in the", "power of connection."],
     paragraphs: [
       "Since 1986, Consensus has helped organizations navigate change, earn trust, and inspire action.",
       "Our foundation is strategic communications. Our strength is understanding people. And our future is shaped by the creative thinkers, technologists, and storytellers bringing new perspectives to the table.",

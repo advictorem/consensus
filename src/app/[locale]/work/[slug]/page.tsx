@@ -4,11 +4,18 @@ import { notFound } from "next/navigation";
 import InteriorHero from "@/components/InteriorHero";
 import SectionHeader from "@/components/SectionHeader";
 import ProjectCard from "@/components/ProjectCard";
-import VimeoEmbed from "@/components/VimeoEmbed";
 import FilmPlayer from "@/components/FilmPlayer";
 import YouTubePlayer from "@/components/YouTubePlayer";
 import GhostButton from "@/components/GhostButton";
-import { TldrCard, NarrativeColumns, StatBand, GallerySet } from "@/components/CaseStudyBlocks";
+import {
+  TldrCard,
+  NarrativeColumns,
+  StatBand,
+  PhotoStream,
+  ReelsRow,
+  VideoCampaigns,
+  QuoteBlock,
+} from "@/components/CaseStudyBlocks";
 import { PROJECTS } from "@/content/projects";
 import { getProject, getProjects } from "@/content";
 import { alternates, isLocale, type Locale } from "@/i18n/config";
@@ -57,26 +64,53 @@ export default async function ProjectPage({ params }: Params) {
   ].filter(Boolean) as { label: string; body: string[] }[];
 
   const services = p.services ?? p.tags;
-  const [leadFilm, ...moreFilms] = p.youtube ?? [];
+  const [leadFilm] = p.youtube ?? [];
+  // The social cuts run as their own staggered row; everything else drifts
+  // past in the stream.
+  const sets = p.gallerySets ?? [];
+  const reels = sets.find((g) => g.layout === "portrait")?.items ?? [];
+  const streamItems = sets.filter((g) => g.layout !== "portrait").flatMap((g) => g.items);
+  const showcaseFilms = (p.vimeo ?? [])
+    .filter((v) => v.poster && v.showcase)
+    .slice(0, 6)
+    .map((v) => ({ href: v.showcase!, title: v.title, poster: v.poster! }));
 
   return (
     <>
-      {/* The client is the headline; the campaign line sits under it. */}
-      <InteriorHero eyebrow={ui.common.caseStudy} lines={[p.client]} copy={p.title.replace("\n", " ")} image={p.hero} compact />
+      <InteriorHero lines={[p.client]} copy={p.title.replace("\n", " ")} image={p.hero} compact nowrap />
 
-      <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]">
-        {p.tldr ? (
-          <TldrCard label={ui.common.tldr} tldr={p.tldr} />
-        ) : (
-          <p className="t-lead max-w-[60ch] text-white/90" data-reveal>
-            {p.intro}
-          </p>
-        )}
+      {/* Client and services, top right. */}
+      <section className="container-x pt-[clamp(3rem,6vw,5rem)]">
+        <div className="grid gap-10 md:grid-cols-12" data-reveal>
+          <p className="t-lead max-w-[46ch] text-white/90 md:col-span-6">{p.intro}</p>
+          <div className="grid gap-8 sm:grid-cols-2 md:col-span-5 md:col-start-8">
+            <div>
+              <p className="t-label text-white/40">{ui.common.client}</p>
+              <p className="t-sub mt-3 text-[1.15rem] text-[#3cc1ef]">{p.client}</p>
+            </div>
+            <div>
+              <p className="t-label text-white/40">{ui.common.servicesLabel}</p>
+              <ul className="mt-3 grid gap-1.5">
+                {services.map((s) => (
+                  <li key={s} className="text-[1rem] leading-snug text-white/85">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
       {leadFilm && (
         <section className="container-x pt-[clamp(2.5rem,5vw,4rem)]" aria-label={ui.common.campaignVideo}>
           <YouTubePlayer id={leadFilm.id} title={leadFilm.title} poster={leadFilm.poster} priority />
+        </section>
+      )}
+
+      {p.tldr && (
+        <section className="container-x pt-[clamp(2.5rem,5vw,4rem)]">
+          <TldrCard label={ui.common.tldr} tldr={p.tldr} />
         </section>
       )}
 
@@ -86,31 +120,17 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      <section className="container-x pt-[clamp(3rem,6vw,5rem)]">
-        <div className="grid gap-8 border-t border-white/12 pt-10 md:grid-cols-12" data-reveal>
-          <div className="md:col-span-3">
-            <p className="t-label text-white/40">{ui.common.client}</p>
-            <p className="t-sub mt-2 text-[1.15rem] text-[#3cc1ef]">{p.client}</p>
-          </div>
-          <div className="md:col-span-8 md:col-start-5">
-            <p className="t-label text-white/40">{ui.common.servicesLabel}</p>
-            <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-2">
-              {services.map((s) => (
-                <li
-                  key={s}
-                  className="rounded-full border border-white/20 px-4 py-2 text-[0.85rem] leading-none text-white/85"
-                >
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {p.outcomes && p.outcomes.length > 0 && (
-        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]" aria-label={ui.common.impact}>
+        <section className="pt-[clamp(3.5rem,7vw,6rem)]" aria-label={ui.common.impact}>
           <StatBand outcomes={p.outcomes} note={p.outcomesNote} />
+        </section>
+      )}
+
+      {streamItems.length > 0 && <PhotoStream heading={ui.common.fundsInAction} items={streamItems} />}
+
+      {reels.length > 0 && (
+        <section className="container-x pt-[clamp(1rem,2vw,2rem)]">
+          <ReelsRow items={reels} label={ui.common.socialCuts} />
         </section>
       )}
 
@@ -120,42 +140,21 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      {p.gallerySets && p.gallerySets.length > 0 && (
-        <section className="container-x pt-[clamp(2rem,4vw,3.5rem)]">
-          {p.gallerySets.map((g) => (
-            <GallerySet key={g.label} label={g.label} layout={g.layout} items={g.items} />
-          ))}
+      {showcaseFilms.length > 0 && (
+        <section className="container-x pt-[clamp(4rem,8vw,7rem)]">
+          <VideoCampaigns heading={ui.common.videoCampaigns} videos={showcaseFilms} playLabel={ui.common.play} />
         </section>
       )}
 
-      {moreFilms.length > 0 && (
-        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]" aria-label={ui.common.campaignFilms}>
-          <p className="eyebrow mb-7 text-white/45" data-reveal>
-            {ui.common.campaignFilms}
-          </p>
-          <div className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-            {moreFilms.map((v, i) => (
-              <div key={v.id} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 110}ms` }}>
-                <YouTubePlayer id={v.id} title={v.title} poster={v.poster} />
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {p.vimeo && p.vimeo.length > 0 && (
-        <section className="container-x pt-[clamp(2.5rem,5vw,4rem)]" aria-label={ui.common.campaignVideo}>
-          <div className="grid gap-8">
-            {p.vimeo.map((v) =>
-              v.videoId ? (
-                <VimeoEmbed key={v.videoId} videoId={v.videoId} title={v.title} poster={p.hero.src} />
-              ) : (
-                <a key={v.title} href={v.showcase} target="_blank" rel="noopener noreferrer" className="btn self-start">
-                  <span>{v.title}</span>
-                </a>
-              ),
-            )}
-          </div>
+      {p.quote && (
+        <section className="container-x pt-[clamp(4rem,8vw,7rem)]">
+          <QuoteBlock
+            quote={p.quote.text}
+            name={p.quote.name}
+            role={p.quote.role}
+            org={p.quote.org}
+            flag={p.quote.flag}
+          />
         </section>
       )}
 

@@ -14,6 +14,7 @@ export default function InteriorHero({
   image,
   video,
   compact = false,
+  nowrap = false,
   children,
 }: {
   eyebrow?: string;
@@ -22,6 +23,8 @@ export default function InteriorHero({
   image: HeroImage;
   video?: HeroVideo;
   compact?: boolean;
+  /** Keep the headline on one line and let it scale with the viewport. */
+  nowrap?: boolean;
   children?: React.ReactNode;
 }) {
   return (
@@ -59,7 +62,15 @@ export default function InteriorHero({
 
       <div className="container-x relative w-full pb-[clamp(3rem,7vh,5.5rem)] pt-[calc(var(--header-h)+4rem)]">
         {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
-        <AnimatedHeading as="h1" lines={lines} className="display t-interior max-w-[14ch]" />
+        <AnimatedHeading
+          as="h1"
+          lines={lines}
+          className={
+            nowrap
+              ? "display whitespace-nowrap leading-[0.84] text-[clamp(2.8rem,10.5vw,11rem)]"
+              : "display t-interior max-w-[14ch]"
+          }
+        />
         {copy && (
           <p
             className="t-lead mt-8 max-w-[44ch] text-white/85"

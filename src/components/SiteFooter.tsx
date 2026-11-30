@@ -7,6 +7,7 @@ import { getUI } from "@/i18n/ui";
 import CurrentYear from "./CurrentYear";
 import WordmarkReveal from "./WordmarkReveal";
 import SocialIcon, { socialKey } from "./SocialIcons";
+import GhostButton from "./GhostButton";
 
 export default function SiteFooter({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
@@ -38,9 +39,14 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
               {ui.nav.cta}.
             </span>
           </Link>
-          <p className="t-body max-w-[46ch] text-white/75 lg:col-span-5 lg:pb-[0.4em]" data-reveal>
-            {ui.common.footerCta}
-          </p>
+          <div className="lg:col-span-5 lg:pb-[0.4em]" data-reveal>
+            <p className="t-body max-w-[46ch] text-white/75">{ui.common.footerCta}</p>
+            <div className="mt-8">
+              <GhostButton href="/contact" size="lg">
+                {ui.common.letsTalk}
+              </GhostButton>
+            </div>
+          </div>
         </div>
 
         {/* Nav + contact + social */}

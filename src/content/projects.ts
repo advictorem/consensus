@@ -19,7 +19,7 @@ export const PROJECTS: Project[] = [
     featured: true,
     featuredOrder: 1,
     size: "xl",
-    hero: { src: "/images/work/california-lottery.jpg", alt: "California Lottery 'You Play, Schools Win' campaign: five smiling educators and students on a blue calottery background", position: "50% 40%" },
+    hero: { src: "/images/work/california-lottery-hero.jpg", alt: "A teacher walking with young students past a painted schoolyard mural", position: "50% 55%" },
     thumb: { src: "/media/lottery-football-poster.jpg", alt: "California Lottery campaign film: a high-school football scene", position: "50% 40%", video: "/media/lottery-football.mp4" },
     intro:
       "Behind every contribution is a story worth telling. We brought the California Lottery's commitment to public education to life through authentic voices, real classrooms, and a statewide campaign designed to connect communities with the impact of their schools.",
@@ -41,9 +41,9 @@ export const PROJECTS: Project[] = [
     execution:
       "An integrated program spanning 16:9 campaign films and mini-documentaries, photography, graphic assets, social-first vertical video, and campaign messaging\u2014built to live across broadcast, digital, social, and community channels.",
     impact:
-      "Statewide market trust rose from 37% to 60%, and trust in the Hispanic market from 35% to 59%, alongside directional gains in positive sentiment and play intent. Figures are as reported in the Consensus 2025 capabilities presentation.",
+      "Statewide market trust rose from **37% to 60%**, and trust in the Hispanic market from **35% to 59%**, alongside directional gains in positive sentiment and play intent. Figures are as reported in the Consensus 2025 capabilities presentation.",
     youtube: [
-      { id: "YjthhBMQH5Q", title: "You Play, Schools Win! Celebrating 40 Years Together", poster: "/images/work/lottery/yt/YjthhBMQH5Q.jpg" },
+      { id: "YjthhBMQH5Q", title: "You Play, Schools Win! Celebrating 40 Years Together", poster: "/images/work/lottery/school-bus.jpg" },
       { id: "6BOGHSQB7Ek", title: "You Play, Schools Win! $46B For California Public Education Since 1985", poster: "/images/work/lottery/yt/6BOGHSQB7Ek.jpg" },
       { id: "peG8sgF_nSY", title: "You Play, Schools Win: Empowering The Next Generation", poster: "/images/work/lottery/yt/peG8sgF_nSY.jpg" },
       { id: "-LVBvCosKw4", title: "You Play, Schools Win: El Sol Academy After-School Programming", poster: "/images/work/lottery/yt/-LVBvCosKw4.jpg" },
@@ -59,7 +59,14 @@ export const PROJECTS: Project[] = [
       { id: "kLrr5D8prGE", title: "California Lottery Supports Public Education", poster: "/images/work/lottery/yt/kLrr5D8prGE.jpg" },
       { id: "DENe6EmwjGo", title: "California Public Schools Win!", poster: "/images/work/lottery/yt/DENe6EmwjGo.jpg" },
     ],
-    vimeo: [{ showcase: "https://vimeo.com/showcase/12364580?video=1217814087", videoId: "1217814087", title: "Mission Education \u2014 campaign film" }],
+    vimeo: [
+      { showcase: "https://vimeo.com/showcase/12364580?video=1217814087", videoId: "1217814087", title: "California Lottery \u2014 Anthem", poster: "/images/work/lottery/vimeo/1217814087.jpg" },
+      { showcase: "https://vimeo.com/showcase/12364580?video=1217813011", videoId: "1217813011", title: "Sacramento State \u2014 MJ Vincent", poster: "/images/work/lottery/vimeo/1217813011.jpg" },
+      { showcase: "https://vimeo.com/showcase/12364580?video=1217813178", videoId: "1217813178", title: "Sacramento State \u2014 Greg Shaw", poster: "/images/work/lottery/vimeo/1217813178.jpg" },
+      { showcase: "https://vimeo.com/showcase/12364580?video=1217813179", videoId: "1217813179", title: "Sacramento State \u2014 Nate Dutra", poster: "/images/work/lottery/vimeo/1217813179.jpg" },
+      { showcase: "https://vimeo.com/showcase/12364580?video=1226412168", videoId: "1226412168", title: "Sacramento State \u2014 Michael Nguyen", poster: "/images/work/lottery/vimeo/1226412168.jpg" },
+      { showcase: "https://vimeo.com/showcase/12364580?video=1229215831", videoId: "1229215831", title: "Sacramento State \u2014 CBS media event sizzle", poster: "/images/work/lottery/vimeo/1229215831.jpg" },
+    ],
     gallerySets: [
       {
         label: "In the classroom",
@@ -108,6 +115,16 @@ export const PROJECTS: Project[] = [
       { value: "35\u219259%", label: "Hispanic market trust", note: "Reported in the 2025 capabilities deck" },
       { symbol: "\ud83d\udc4d", value: "Up", label: "Positive sentiment and play intent", note: "Directional; figures pending" },
     ],
+    quote: {
+      // PLACEHOLDER. Deliberately not written as a real statement: this block
+      // is sized for the approved quote and must not ship as-is. See HANDOFF.md.
+      flag: "Placeholder",
+      text:
+        "[Approved client quote to go here \u2014 roughly 45 to 60 words. This placeholder holds the layout; nothing in it should be read as a statement by the named speaker.]",
+      name: "Harjinder K. Shergill Chima",
+      role: "Director",
+      org: "California Lottery",
+    },
     outcomesNote:
       "Results as reported in the Consensus 2025 capabilities presentation. Publish only with accurate attribution and California Lottery approval.",
     related: ["hollywood-bowl", "imagine-town-center"],

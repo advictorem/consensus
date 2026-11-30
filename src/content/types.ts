@@ -49,7 +49,9 @@ export type Project = {
   impact?: string;
   outcomes?: { value: string; label: string; note?: string; symbol?: string }[];
   outcomesNote?: string;
-  vimeo?: { showcase?: string; videoId?: string; title: string }[];
+  vimeo?: { showcase?: string; videoId?: string; title: string; poster?: string }[];
+  /** Pull quote. `flag` marks copy that is a placeholder, not a real statement. */
+  quote?: { text: string; name: string; role: string; org: string; flag?: string };
   /** YouTube videos; the first is the lead film. Posters are stored locally. */
   youtube?: { id: string; title: string; poster: string }[];
   /** Self-hosted campaign film, played from our own origin (no third party). */

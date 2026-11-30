@@ -460,6 +460,31 @@ strong, b { font-weight: 700; }
 /* ------------------------------------------------------------------ */
 /*  Misc                                                               */
 /* ------------------------------------------------------------------ */
+/* Full-bleed campaign photo stream: masonry-ish run drifting right to left.
+   The track holds its items twice and travels -50%, so the loop is seamless. */
+.photo-stream-wrap {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.photo-stream {
+  display: flex;
+  width: max-content;
+  align-items: flex-start;
+  gap: 1.75rem;
+  padding-block: 11rem;
+  will-change: transform;
+  animation: photoStream 110s linear infinite;
+}
+.photo-stream-wrap:hover .photo-stream { animation-play-state: paused; }
+@keyframes photoStream {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-stream { animation: none; }
+  .photo-stream-wrap { overflow-x: auto; }
+}
+
 /* Print a leadership bio on its own: only the open panel reaches the page.
    Everything else is hidden with `visibility`, and the panel is pulled to the
    top-left so the hidden layout doesn't push it onto later sheets. */
