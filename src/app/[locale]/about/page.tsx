@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import InteriorHero from "@/components/InteriorHero";
 import SectionHeader from "@/components/SectionHeader";
-import StatisticsGrid from "@/components/StatisticsGrid";
-import TeamMemberCard from "@/components/TeamMemberCard";
+import LeadershipRow from "@/components/LeadershipRow";
 import GhostButton from "@/components/GhostButton";
 import { getAbout, getTeam } from "@/content";
 import { alternates, isLocale, type Locale } from "@/i18n/config";
@@ -27,10 +26,9 @@ export default async function AboutPage({ params }: Params) {
   return (
     <>
       <InteriorHero
-        eyebrow={ui.common.aboutEyebrow}
         lines={ABOUT.hero.lines}
         copy={ABOUT.hero.copy}
-        image={{ src: "/images/la/palms-dtla-sunset.jpg", alt: "Palm-lined road descending toward the downtown Los Angeles skyline at sunset", position: "50% 45%" }}
+        image={{ src: "/images/about/header.jpg", alt: "Long-exposure view of commuters crossing a city street", position: "50% 55%" }}
       />
 
       <section className="container-x section-y" aria-labelledby="intro">
@@ -44,6 +42,16 @@ export default async function AboutPage({ params }: Params) {
                 {p}
               </p>
             ))}
+            {/* Archive photograph, filling the column below the copy. */}
+            <div className="relative mt-10 aspect-[640/401] overflow-hidden bg-near-black" data-reveal="mask">
+              <Image
+                src={ABOUT.intro.image.src}
+                alt={ABOUT.intro.image.alt}
+                fill
+                sizes="(min-width: 1024px) 30vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -54,9 +62,6 @@ export default async function AboutPage({ params }: Params) {
           <section key={pillar.number} className="container-x border-t border-white/10 py-[clamp(5rem,10vw,9rem)]" aria-labelledby={`pillar-${pillar.number}`}>
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
               <div className={`lg:col-span-6 ${flip ? "lg:order-2 lg:col-start-7" : ""}`}>
-                <p className="eyebrow mb-6" data-reveal>
-                  {ui.common.pillar} {pillar.number}
-                </p>
                 <SectionHeader id={`pillar-${pillar.number}`} lines={pillar.lines} />
                 <div className="mt-8 max-w-[52ch]">
                   {pillar.paragraphs.map((p, j) => (
@@ -76,26 +81,14 @@ export default async function AboutPage({ params }: Params) {
         );
       })}
 
-      <section className="container-x section-y border-t border-white/10" aria-labelledby="numbers">
-        <SectionHeader id="numbers" eyebrow={ui.common.byTheNumbers} lines={ABOUT.stats.lines} className="mb-16" />
-        <StatisticsGrid stats={ABOUT.stats.items} />
-        {ABOUT.stats.note && <p className="mt-10 max-w-[70ch] text-xs text-white/35">{ABOUT.stats.note}</p>}
-      </section>
-
       <section className="container-x section-y border-t border-white/10" aria-labelledby="leadership">
-        <div className="mb-16 grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <SectionHeader id="leadership" eyebrow={ui.common.leadership} lines={ABOUT.leadership.lines} />
-          </div>
-          <p className="t-body self-end text-white/75 lg:col-span-4 lg:col-start-9" data-reveal>
-            {ABOUT.leadership.copy}
-          </p>
-        </div>
-        <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-          {TEAM.map((m, i) => (
-            <TeamMemberCard key={m.slug} member={m} index={i} locale={locale} />
-          ))}
-        </div>
+        <SectionHeader
+          id="leadership"
+          lines={ABOUT.leadership.lines}
+          className="mb-16 flex flex-col items-center"
+          headingClassName="text-center"
+        />
+        <LeadershipRow members={TEAM.filter((m) => m.leadership)} />
       </section>
 
       <section className="container-x pb-[var(--section)]">

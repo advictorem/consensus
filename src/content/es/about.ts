@@ -1,4 +1,3 @@
-import type { Stat } from "@/components/StatisticsGrid";
 import { ABOUT } from "../about";
 
 export const ABOUT_ES: typeof ABOUT = {
@@ -12,6 +11,10 @@ export const ABOUT_ES: typeof ABOUT = {
       "Desde 1986, Consensus ha ayudado a las organizaciones a navegar el cambio, ganarse la confianza e inspirar a la acción.",
       "Nuestra base es la comunicación estratégica. Nuestra fortaleza es entender a las personas. Y nuestro futuro lo definen los pensadores creativos, tecnólogos y narradores que traen nuevas perspectivas a la mesa.",
     ],
+    image: {
+      src: "/images/about/studio-1986.jpg",
+      alt: "Diseñadores en mesas de dibujo y una mesa de luz en los primeros años de la firma",
+    },
   },
   pillars: [
     {
@@ -24,29 +27,8 @@ export const ABOUT_ES: typeof ABOUT = {
       ],
       image: { src: "/images/la/urban-light.jpg", alt: "Hileras de faroles antiguos restaurados iluminados de noche", position: "50% 55%" },
     },
-    {
-      number: "02",
-      lines: ["Equipo pequeño.", "Gran perspectiva."],
-      paragraphs: [
-        "Somos estrategas, creadores, comunicadores, investigadores y narradores. Distintas trayectorias. Distintas disciplinas. Distintas formas de ver el mundo.",
-        "Lo que nos une es una curiosidad compartida y el compromiso de crear trabajo que importa.",
-        "Nuestro tamaño nos mantiene ágiles. Nuestra experiencia colectiva nos hace formidables. Y nuestra diversidad de perspectivas hace que las ideas sean más fuertes.",
-      ],
-      image: { src: "/images/la/griffith-observatory.jpg", alt: "Visitantes en la terraza del Observatorio Griffith sobre Los Ángeles", position: "25% 50%" },
-    },
   ],
-  stats: {
-    lines: ["Experiencia", "con la que puede contar."],
-    items: [
-      { value: "1986", label: "Año de fundación" },
-      { value: "40", label: "Años de experiencia en 2026" },
-      { value: "30+", label: "Profesionales de comunicación y creatividad" },
-      { value: "2", label: "Socios líderes" },
-    ] as Stat[],
-    note: "El tamaño del equipo y la estructura de liderazgo reflejan la presentación de capacidades de 2025 y deben confirmarse como vigentes antes de su publicación.",
-  },
   leadership: {
-    lines: ["Las personas", "detrás del trabajo."],
-    copy: "Estrategas senior y líderes creativos que se mantienen cerca del trabajo, y de los clientes y comunidades a los que sirve.",
+    lines: ["Liderazgo"],
   },
 };

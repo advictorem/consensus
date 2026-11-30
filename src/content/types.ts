@@ -88,9 +88,14 @@ export type TeamMember = {
   slug: string;
   name: string;
   title: string;
+  /** Short summary used in listings. */
   bio: string;
+  /** Full profile, one string per paragraph, shown in the bio panel. */
+  fullBio?: string[];
   portrait?: Media;
   linkedin?: string;
+  /** Shown in the leadership row on the About page. */
+  leadership?: boolean;
   verified: boolean;
 };
 
