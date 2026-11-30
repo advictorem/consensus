@@ -8,7 +8,6 @@ export const ABOUT_ES: typeof ABOUT = {
   intro: {
     lines: ["Creemos en el poder", "de la conexión."],
     paragraphs: [
-      "Desde 1986, Consensus ha ayudado a las organizaciones a navegar el cambio, ganarse la confianza e inspirar a la acción.",
       "Nuestra base es la comunicación estratégica. Nuestra fortaleza es entender a las personas. Y nuestro futuro lo definen los pensadores creativos, tecnólogos y narradores que traen nuevas perspectivas a la mesa.",
     ],
     image: {

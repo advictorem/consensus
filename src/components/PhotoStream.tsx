@@ -34,7 +34,7 @@ export default function PhotoStream({ heading, items }: { heading: string; items
     ));
 
   return (
-    <section className="relative overflow-hidden py-16 md:py-24" aria-label={heading}>
+    <section className="relative overflow-hidden py-24 md:py-36" aria-label={heading}>
       <h2
         className="display pointer-events-none absolute left-0 top-10 z-0 w-full select-none whitespace-nowrap text-center leading-[0.8] text-white/[0.09]"
         style={{ fontSize: "clamp(5rem, 17vw, 18rem)" }}

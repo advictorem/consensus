@@ -26,15 +26,7 @@ function Rich({ text, emphasis = "body" }: { text: string; emphasis?: "body" | "
  * Summary card: a headline, one paragraph that carries the whole story, the
  * headline figures, and the qualifying detail as bullets — all on one field.
  */
-export function TldrCard({
-  label,
-  tldr,
-  outcomes,
-}: {
-  label: string;
-  tldr: NonNullable<Project["tldr"]>;
-  outcomes?: Project["outcomes"];
-}) {
+export function TldrCard({ label, tldr }: { label: string; tldr: NonNullable<Project["tldr"]> }) {
   return (
     <div className="mx-auto max-w-[62rem] rounded-[5px] bg-[#754179] p-8 md:p-12" data-reveal>
       <p className="inline-block rounded-[5px] bg-black px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white">
@@ -46,30 +38,10 @@ export function TldrCard({
       <p className="mt-6 text-[1.1rem] leading-[1.6] text-white/90">
         <Rich text={tldr.summary} emphasis="tldr" />
       </p>
-
-      {outcomes && outcomes.length > 0 && (
-        <dl className="mt-9 grid gap-x-8 gap-y-7 border-y border-white/25 py-8 sm:grid-cols-3">
-          {outcomes.map((o) => (
-            <div key={o.label}>
-              <dt className="display text-[clamp(2.6rem,4.6vw,3.8rem)] leading-[0.85] text-white">
-                {o.symbol ? (
-                  <span aria-hidden="true" className="not-italic">
-                    {o.symbol}
-                  </span>
-                ) : (
-                  o.value
-                )}
-              </dt>
-              <dd className="mt-3 max-w-[18ch] text-[clamp(1.05rem,1.5vw,1.3rem)] font-bold leading-[1.15] text-white">
-                {o.label}
-              </dd>
-              {o.note && <p className="mt-1.5 text-xs text-white/70">{o.note}</p>}
-            </div>
-          ))}
-        </dl>
+      {tldr.bulletsTitle && (
+        <p className="mt-9 text-[1.15rem] font-bold text-white">{tldr.bulletsTitle}</p>
       )}
-
-      <ul className="mt-7 grid gap-2.5">
+      <ul className={`grid gap-2.5 ${tldr.bulletsTitle ? "mt-4" : "mt-7"}`}>
         {tldr.bullets.map((b) => (
           <li key={b} className="flex gap-3 text-[1.02rem] leading-[1.55] text-white/85">
             <span aria-hidden="true" className="mt-[0.7em] h-[5px] w-[5px] shrink-0 rounded-full bg-white/80" />
@@ -215,42 +187,75 @@ export function VideoCampaigns({
   );
 }
 
-/** Pull quote on a pale cyan field, after the TikTok reference. */
+/** Pull quote on a pale cyan field, with the campaign's results beneath it. */
 export function QuoteBlock({
   quote,
   name,
   role,
   org,
   flag,
+  outcomes,
+  resultsLabel,
 }: {
   quote: string;
   name: string;
   role: string;
   org: string;
   flag?: string;
+  outcomes?: Project["outcomes"];
+  resultsLabel?: string;
 }) {
   return (
-    <figure className="bg-[#d7f0fa] px-7 py-14 md:px-16 md:py-20" data-reveal>
-      <div className="mx-auto flex max-w-[78rem] gap-6 md:gap-10">
-        <span aria-hidden="true" className="select-none text-[clamp(3.5rem,7vw,6rem)] font-bold leading-[0.7] text-[#3cc1ef]">
-          &ldquo;
-        </span>
-        <div>
-          {flag && (
-            <p className="mb-6 inline-block rounded-md bg-black px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-white">
-              {flag}
-            </p>
-          )}
-          <blockquote className="max-w-[34ch] text-[clamp(1.5rem,3vw,2.6rem)] font-bold leading-[1.18] text-black">
-            {quote}
-          </blockquote>
-          <figcaption className="mt-10">
-            <p className="text-[1.05rem] font-bold text-[#c2365e]">
-              {name}, {role}
-            </p>
-            <p className="mt-1 text-[1.05rem] font-bold text-black">{org}</p>
-          </figcaption>
+    <figure className="rounded-[5px] bg-[#d7f0fa] px-7 py-14 md:px-16 md:py-20" data-reveal>
+      <div className="mx-auto max-w-[78rem]">
+        <div className="flex gap-6 md:gap-10">
+          <span aria-hidden="true" className="select-none text-[clamp(3.5rem,7vw,6rem)] font-bold leading-[0.7] text-[#3cc1ef]">
+            &ldquo;
+          </span>
+          <div>
+            {flag && (
+              <p className="mb-6 inline-block rounded-[5px] bg-black px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-white">
+                {flag}
+              </p>
+            )}
+            <blockquote className="max-w-[34ch] text-[clamp(1.5rem,3vw,2.6rem)] font-bold leading-[1.18] text-black">
+              {quote}
+            </blockquote>
+            <figcaption className="mt-10">
+              <p className="text-[1.05rem] font-bold text-[#c2365e]">
+                {name}, {role}
+              </p>
+              <p className="mt-1 text-[1.05rem] font-bold text-black">{org}</p>
+            </figcaption>
+          </div>
         </div>
+
+        {outcomes && outcomes.length > 0 && (
+          <div className="mt-14 border-t border-black/15 pt-12">
+            {resultsLabel && (
+              <p className="mb-9 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-black/50">{resultsLabel}</p>
+            )}
+            <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-3">
+              {outcomes.map((o) => (
+                <div key={o.label}>
+                  <dt className="text-[clamp(2.8rem,5.4vw,4.4rem)] font-bold leading-[0.9] text-black">
+                    {o.symbol ? (
+                      <span aria-hidden="true" className="not-italic">
+                        {o.symbol}
+                      </span>
+                    ) : (
+                      o.value
+                    )}
+                  </dt>
+                  <dd className="mt-4 max-w-[20ch] text-[clamp(1rem,1.4vw,1.2rem)] font-bold leading-[1.25] text-black">
+                    {o.label}
+                  </dd>
+                  {o.note && <p className="mt-1.5 text-xs text-black/50">{o.note}</p>}
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
       </div>
     </figure>
   );

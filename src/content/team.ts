@@ -52,7 +52,7 @@ export const TEAM: TeamMember[] = [
   {
     slug: "ara-soudjian",
     name: "Ara Soudjian",
-    title: "Video Director / Producer",
+    title: "Executive Creative Director",
     bio: "Ara directs and produces storytelling for Consensus Creative, working with high-profile real estate and transportation clients. An award-winning filmmaker, he has collaborated with Sony Music, Warner Bros. Records, and Gatorade, and his short film A Nice Old-Fashioned Romance premiered at the LA Shorts Festival.",
     fullBio: [
       "Ara serves as video director and producer for Consensus Creative. He has extensive experience creating compelling storytelling productions designed to engage communities on behalf of high-profile brands in the real estate industry and transportation sectors. Ara is an award-winning filmmaker whose creative vision and talent have garnered him several awards and a reputable role in the commercial and music video industry. Throughout his career, he has worked with big names such as Sony Music, Warner Bros. Records, Gatorade, and Adonit (recently acquired by Adobe).",

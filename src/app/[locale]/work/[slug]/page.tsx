@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: Params) {
       <InteriorHero lines={[p.client]} copy={p.title.replace("\n", " ")} image={p.hero} compact nowrap />
 
       {/* Client and services, top right. */}
-      <section className="container-x pt-[clamp(3rem,6vw,5rem)]">
+      <section className="container-x pt-[clamp(5rem,10vw,9rem)]">
         <div className="grid gap-10 md:grid-cols-12" data-reveal>
           <p className="t-lead max-w-[46ch] text-white/90 md:col-span-6">{p.intro}</p>
           <div className="grid gap-8 sm:grid-cols-2 md:col-span-5 md:col-start-8">
@@ -117,19 +117,19 @@ export default async function ProjectPage({ params }: Params) {
       </section>
 
       {leadFilm && (
-        <section className="container-x pt-[clamp(2.5rem,5vw,4rem)]" aria-label={ui.common.campaignVideo}>
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.campaignVideo}>
           <YouTubePlayer id={leadFilm.id} title={leadFilm.title} poster={leadFilm.poster} priority />
         </section>
       )}
 
       {p.tldr && (
-        <section className="container-x pt-[clamp(2.5rem,5vw,4rem)]">
-          <TldrCard label={ui.common.tldr} tldr={p.tldr} outcomes={p.outcomes} />
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]">
+          <TldrCard label={ui.common.tldr} tldr={p.tldr} />
         </section>
       )}
 
       {narrative.length > 0 && (
-        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]">
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]">
           <NarrativeColumns items={narrative} />
         </section>
       )}
@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }: Params) {
 
       {(containSets.length > 0 || portraitSets.length > 0 || mockupSets.length > 0) && (
         <section className="container-x">
-          <div className="grid gap-[clamp(3rem,6vw,5rem)]">
+          <div className="grid gap-[clamp(4rem,8vw,7rem)]">
             {containSets.map((g) => (
               <ContainRow key={g.label} items={g.items} label={g.label} />
             ))}
@@ -153,25 +153,25 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {p.reels && p.reels.length > 0 && (
-        <section className="container-x pt-[clamp(3.5rem,7vw,6rem)]">
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]">
           <ReelsRow reels={p.reels} label={ui.common.socialCuts} />
         </section>
       )}
 
       {p.film && (
-        <section className="container-x pt-[clamp(3rem,6vw,5rem)]" aria-label={ui.common.campaignVideo}>
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.campaignVideo}>
           <FilmPlayer src={p.film.src} poster={p.film.poster} title={p.film.title} />
         </section>
       )}
 
       {showcaseFilms.length > 0 && (
-        <section className="container-x pt-[clamp(4rem,8vw,7rem)]">
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]">
           <VideoCampaigns heading={ui.common.videoCampaigns} videos={showcaseFilms} playLabel={ui.common.play} />
         </section>
       )}
 
       {p.siteMockup && (
-        <section className="container-x pt-[clamp(3rem,6vw,5rem)]" aria-label={ui.common.siteMockup}>
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.siteMockup}>
           <LaptopMockup
             frame="/images/work/lottery/laptop-frame.png"
             site={p.siteMockup.shot}
@@ -182,13 +182,15 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {p.quote && (
-        <section className="container-x pt-[clamp(4rem,8vw,7rem)]">
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]">
           <QuoteBlock
             quote={p.quote.text}
             name={p.quote.name}
             role={p.quote.role}
             org={p.quote.org}
             flag={p.quote.flag}
+            outcomes={p.outcomes}
+            resultsLabel={ui.common.results}
           />
         </section>
       )}

@@ -1,21 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-declare global {
-  interface Window {
-    instgrm?: { Embeds: { process: () => void } };
-  }
-}
-
-export type Reel = { url: string; title: string; src?: string; poster?: string };
+export type Reel = { title: string; src: string; poster?: string };
 
 const DROP = ["sm:mt-0", "sm:mt-20", "sm:mt-8"];
-const SCRIPT_ID = "instagram-embed-script";
 
-/** Self-hosted reel: plays on hover and on focus, like a feed preview. */
-function HoverReel({ reel }: { reel: Reel & { src: string } }) {
+/** Vertical reel that plays on hover and on keyboard focus, like a feed preview. */
+function HoverReel({ reel }: { reel: Reel }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   const play = () => {
@@ -31,15 +24,14 @@ function HoverReel({ reel }: { reel: Reel & { src: string } }) {
   };
 
   return (
-    <a
-      href={reel.url}
-      target="_blank"
-      rel="noopener noreferrer"
+    <div
+      tabIndex={0}
       onMouseEnter={play}
       onMouseLeave={stop}
       onFocus={play}
       onBlur={stop}
-      className="group relative block aspect-[9/16] overflow-hidden rounded-[5px] bg-near-black"
+      aria-label={reel.title}
+      className="group relative block aspect-[9/16] overflow-hidden rounded-[18px] bg-near-black outline-none ring-offset-2 ring-offset-black focus-visible:ring-2 focus-visible:ring-white/70"
     >
       <video
         ref={ref}
@@ -57,56 +49,17 @@ function HoverReel({ reel }: { reel: Reel & { src: string } }) {
           <path d="M7 4l12 8-12 8z" />
         </svg>
       </span>
-      <span className="sr-only">{reel.title}</span>
-    </a>
+    </div>
   );
 }
 
-/**
- * Three vertical social cuts, staggered. Reels with a self-hosted file play on
- * hover; the rest fall back to Instagram's own embed.
- */
+/** Three vertical social cuts, staggered the way they sit in a feed. */
 export default function ReelsRow({ reels, label }: { reels: Reel[]; label: string }) {
-  const needsEmbed = reels.some((r) => !r.src);
-
-  useEffect(() => {
-    if (!needsEmbed) return;
-    const process = () => window.instgrm?.Embeds.process();
-    if (document.getElementById(SCRIPT_ID)) {
-      process();
-      return;
-    }
-    const s = document.createElement("script");
-    s.id = SCRIPT_ID;
-    s.async = true;
-    s.src = "https://www.instagram.com/embed.js";
-    s.onload = process;
-    document.body.appendChild(s);
-  }, [needsEmbed]);
-
   return (
     <ul className="grid grid-cols-1 gap-6 sm:grid-cols-3 md:gap-8" role="list" aria-label={label}>
       {reels.slice(0, 3).map((r, i) => (
-        <li key={r.url} className={DROP[i]} data-reveal style={{ ["--reveal-delay" as string]: `${i * 140}ms` }}>
-          {r.src ? (
-            <HoverReel reel={r as Reel & { src: string }} />
-          ) : (
-            <blockquote
-              className="instagram-media w-full"
-              data-instgrm-permalink={r.url}
-              data-instgrm-version="14"
-              style={{ background: "#0b0b0b", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 5, margin: 0, padding: 0, width: "100%" }}
-            >
-              <a
-                href={r.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex aspect-[9/16] items-end p-6 text-white/80 transition-colors duration-300 hover:text-white"
-              >
-                <span className="t-label !text-[0.72rem]">{r.title} ↗</span>
-              </a>
-            </blockquote>
-          )}
+        <li key={r.src} className={DROP[i]} data-reveal style={{ ["--reveal-delay" as string]: `${i * 140}ms` }}>
+          <HoverReel reel={r} />
         </li>
       ))}
     </ul>
@@ -126,6 +79,7 @@ export function LaptopMockup({
   href?: string;
 }) {
   const stage = useRef<HTMLDivElement>(null);
+  const [started, setStarted] = useState(false);
 
   // The plane is laid out at the frame's native 1920x1080 so the screen's
   // matrix3d stays in the coordinate space it was solved in; scale it to
@@ -141,12 +95,36 @@ export function LaptopMockup({
     return () => ro.disconnect();
   }, []);
 
+  // Hold the scroll until the mockup is actually on screen.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setStarted(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const inner = (
     <div ref={stage} className="laptop-stage relative w-full">
       <div className="laptop-plane">
         {/* The site sits under the frame; the frame's screen is transparent. */}
         <div className="laptop-screen">
-          <Image src={site} alt="" width={720} height={5400} className="laptop-scroll h-auto w-full" />
+          <Image
+            src={site}
+            alt=""
+            width={720}
+            height={5400}
+            className="laptop-scroll h-auto w-full"
+            style={{ animationPlayState: started ? "running" : "paused" }}
+          />
         </div>
         <Image src={frame} alt={label} width={1920} height={1080} sizes="100vw" className="relative z-10 h-full w-full" />
       </div>

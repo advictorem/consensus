@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: Params) {
       {ABOUT.pillars.map((pillar) => (
         <section
           key={pillar.number}
-          className="container-x pb-[clamp(4rem,9vw,8rem)] pt-0"
+          className="container-x pb-[clamp(7rem,14vw,13rem)] pt-0"
           aria-labelledby={`pillar-${pillar.number}`}
         >
           {/* Archive photograph with the headline running across its lower edge. */}

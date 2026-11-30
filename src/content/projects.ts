@@ -19,7 +19,7 @@ export const PROJECTS: Project[] = [
     featured: true,
     featuredOrder: 1,
     size: "xl",
-    hero: { src: "/images/work/california-lottery-hero.jpg", alt: "A teacher walking with young students past a painted schoolyard mural", position: "50% 55%" },
+    hero: { src: "/images/work/california-lottery-hero.jpg", alt: "A teacher laughing with students working on tablets in a classroom", position: "50% 45%" },
     thumb: { src: "/media/lottery-football-poster.jpg", alt: "California Lottery campaign film: a high-school football scene", position: "50% 40%", video: "/media/lottery-football.mp4" },
     intro:
       "Behind every contribution is a story worth telling. We brought the California Lottery's commitment to public education to life through authentic voices, real classrooms, and a statewide campaign designed to connect communities with the impact of their schools.",
@@ -27,10 +27,12 @@ export const PROJECTS: Project[] = [
       title: "California Lottery makes school funding personal",
       summary:
         "The California Lottery's \u201cYou Play, Schools Win\u201d campaign replaced an abstract funding claim with the people closest to it \u2014 **teachers, students and school staff**, filmed in their own classrooms and published in **English and Spanish** across film, print, social and community channels. Statewide market trust rose from **37% to 60%**, and Hispanic market trust from **35% to 59%**.",
+      bulletsTitle: "What We Did:",
       bullets: [
-        "An integrated program of campaign films and mini-documentaries, photography, editorial advertising, social-first vertical video and heritage-month graphics.",
+        "Created an integrated program of campaign films from mini-docs to commercials, photography, editorial advertising and social-first organic content.",
         "Bilingual storytelling built for California's English- and Spanish-speaking audiences.",
-        "Trust figures as reported in the Consensus 2025 capabilities presentation; publish only with accurate attribution and California Lottery approval.",
+        "Increased trust among key demographics, target audiences and important stakeholders.",
+        "Curated earned media segments such as CBS Sacramento, NBCLA and Good Day LA.",
       ],
     },
     services: ["Integrated Campaign", "Public Awareness", "Creative Storytelling", "Digital Media"],
@@ -39,9 +41,7 @@ export const PROJECTS: Project[] = [
     challenge:
       "Californians knew the Lottery existed. Far fewer understood\u2014or believed\u2014that playing contributes to public schools. The campaign had to turn an abstract funding mechanism into something tangible, credible, and personal, across English- and Spanish-speaking audiences statewide.",
     strategy:
-      "Trust is built with specifics. Rather than broad claims, the campaign centered the people closest to the impact: teachers, students, and school communities, telling their stories in their own words and in their own classrooms. Bilingual storytelling ensured the message resonated across California's Hispanic market.",
-    execution:
-      "An integrated program spanning 16:9 campaign films and mini-documentaries, photography, graphic assets, social-first vertical video, and campaign messaging\u2014built to live across broadcast, digital, social, and community channels.",
+      "We produced a series of integrated campaigns from commercials, mini-documentaries, paid media assets, organic social content and public corporate messaging across broadcast, digital, social, and community channels.",
     impact:
       "Statewide market trust rose from **37% to 60%**, and trust in the Hispanic market from **35% to 59%**, alongside directional gains in positive sentiment and play intent. Figures are as reported in the Consensus 2025 capabilities presentation.",
     youtube: [
@@ -70,9 +70,9 @@ export const PROJECTS: Project[] = [
       { showcase: "https://vimeo.com/showcase/12364580?video=1229215831", videoId: "1229215831", title: "Sacramento State \u2014 CBS media event sizzle", poster: "/images/work/lottery/vimeo/1229215831.jpg" },
     ],
     reels: [
-      { url: "https://www.instagram.com/reel/DgNfXDCOp_j/", title: "California Lottery reel" },
-      { url: "https://www.instagram.com/reel/DgIV_fkDcil/", title: "California Lottery reel" },
-      { url: "https://www.instagram.com/reel/DfC0mAYEXyx/", title: "California Lottery reel" },
+      { title: "California Lottery reel", src: "/media/reels/reel1.mp4", poster: "/images/work/lottery/reel1-poster.jpg" },
+      { title: "California Lottery reel", src: "/media/reels/reel2.mp4", poster: "/images/work/lottery/reel2-poster.jpg" },
+      { title: "California Lottery reel", src: "/media/reels/reel3.mp4", poster: "/images/work/lottery/reel3-poster.jpg" },
     ],
     gallerySets: [
       {
@@ -117,12 +117,9 @@ export const PROJECTS: Project[] = [
         layout: "portrait",
         items: [
           { src: "/images/work/lottery/testimonials/lorie-sims.jpg", alt: "Testimonial graphic: Lorie Sims, Staff American Sign Language/English Interpreter, Sacramento State University" },
-          { src: "/images/work/lottery/testimonials/greg-perez.jpg", alt: "Testimonial graphic: Greg Perez, Community Outreach Coordinator, Alliance Burton Tech High School" },
-          { src: "/images/work/lottery/testimonials/tonette-steeb.jpg", alt: "Testimonial graphic: Tonette Steeb, Director of Dental Hygiene, Diablo Valley College" },
           { src: "/images/work/lottery/testimonials/evelyn-serrano-es.jpg", alt: "Spanish testimonial graphic: Evelyn Serrano, Directora de Integracion de las Artes, CalCreative Learning Academy" },
+          { src: "/images/work/lottery/testimonials/greg-perez.jpg", alt: "Testimonial graphic: Greg Perez, Community Outreach Coordinator, Alliance Burton Tech High School" },
           { src: "/images/work/lottery/testimonials/lourdes-guzman-es.jpg", alt: "Spanish testimonial graphic: Lourdes Guzman, Maestra de arte, Ballington Academy" },
-          { src: "/images/work/lottery/testimonials/cassandra-valenzuela-es.jpg", alt: "Spanish testimonial graphic: Cassandra Valenzuela, Administradora, Ballington Academy" },
-          { src: "/images/work/lottery/testimonials/supplies-es.jpg", alt: "Spanish campaign graphic: Equipado para el exito, a backpack of school supplies" },
         ],
       },
       {

@@ -40,7 +40,7 @@ export type Project = {
   thumb: Media;
   intro: string;
   /** Summary card at the top of the case study. */
-  tldr?: { title: string; summary: string; bullets: string[] };
+  tldr?: { title: string; summary: string; bullets: string[]; bulletsTitle?: string };
   /** Flat service list shown on the case study, in place of disciplines. */
   services?: string[];
   challenge?: string;
@@ -51,7 +51,7 @@ export type Project = {
   outcomesNote?: string;
   vimeo?: { showcase?: string; videoId?: string; title: string; poster?: string }[];
   /** Instagram reels, embedded on the case study. */
-  reels?: { url: string; title: string; src?: string; poster?: string }[];
+  reels?: { title: string; src: string; poster?: string }[];
   /** Small white client mark shown under the client name. */
   clientMark?: Media;
   /** Scrolling site shot shown inside the laptop mockup. */
