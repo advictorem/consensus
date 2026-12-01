@@ -210,9 +210,10 @@ export const PROJECTS: Project[] = [
       position: "50% 50%",
     },
     thumb: {
-      src: "/images/work/sepulveda-people-and-the-pass.jpg",
-      alt: "Illustrated hourglass over a map of the Sepulveda Pass, from Metro's animated explainer",
-      position: "50% 50%",
+      src: "/images/work/sepulveda-405-pass.jpg",
+      alt: "Traffic on the 405 freeway through the Sepulveda Pass",
+      position: "50% 55%",
+      youtubeId: "JKgJgUn08ys",
     },
     intro:
       "The Sepulveda Transit Corridor would improve transit between the San Fernando Valley and the Westside, with connections to the rest of the Metro system. Consensus made an animated explainer to bring people to a community town hall, learn more about the project, and give public comment.",
@@ -224,7 +225,8 @@ export const PROJECTS: Project[] = [
     related: ["california-lottery", "imagine-town-center"],
     approvals: [
       "Supply campaign narrative — challenge, approach, impact — and any approved results",
-      "Confirm the tile/hero still: it is a frame lifted from the film at 1280x720, not supplied key art — a larger still would sharpen the hero",
+      "Confirm rights to the supplied 405/Sepulveda Pass photograph used on the tile",
+      "Hero still is a frame lifted from the film at 1280x720 — a larger still would sharpen it",
       "Confirm the services list",
     ],
   },

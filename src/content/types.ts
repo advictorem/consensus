@@ -5,6 +5,8 @@ export type Media = {
   position?: string;
   /** Optional video (mp4) for hover/preview */
   video?: string;
+  /** Optional YouTube film played on hover, where we host no master. */
+  youtubeId?: string;
 };
 
 export type Discipline =

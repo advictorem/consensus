@@ -3,6 +3,7 @@ import Link from "@/components/Link";
 import type { Project } from "@/content/types";
 import { Arrow } from "./GhostButton";
 import AutoplayVideo from "./AutoplayVideo";
+import HoverYouTube from "./HoverYouTube";
 import type { Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
 
@@ -33,6 +34,15 @@ export default function ProjectCard({
         <div className={`media-zoom relative overflow-hidden bg-near-black ${aspect}`}>
           {project.thumb.video ? (
             <AutoplayVideo src={project.thumb.video} poster={project.thumb.src} className="absolute inset-0 h-full w-full object-cover" />
+          ) : project.thumb.youtubeId ? (
+            <HoverYouTube
+              id={project.thumb.youtubeId}
+              poster={project.thumb.src}
+              alt={project.thumb.alt}
+              position={project.thumb.position}
+              sizes={sizes}
+              priority={priority}
+            />
           ) : (
             <Image
               src={project.thumb.src}
