@@ -7,6 +7,7 @@ type YTPlayer = {
   mute: () => void;
   playVideo: () => void;
   unloadModule: (name: string) => void;
+  setOption: (module: string, option: string, value: unknown) => void;
   destroy: () => void;
 };
 type YTApi = {
@@ -19,7 +20,7 @@ type YTApi = {
       playerVars: Record<string, string | number>;
       events: {
         onReady: (e: { target: YTPlayer }) => void;
-        onStateChange: (e: { data: number }) => void;
+        onStateChange: (e: { data: number; target: YTPlayer }) => void;
       };
     },
   ) => YTPlayer;
@@ -33,6 +34,22 @@ declare global {
 }
 
 let apiPromise: Promise<YTApi> | null = null;
+
+/**
+ * Turns captions off every way the player allows. A viewer whose YouTube
+ * account always shows captions overrides `cc_load_policy=0`, and subtitles
+ * across a silent hover preview read as a bug.
+ */
+function killCaptions(p: YTPlayer) {
+  for (const mod of ["captions", "cc"]) {
+    try {
+      p.setOption(mod, "track", {});
+      p.unloadModule(mod);
+    } catch {
+      /* module not present on this player build */
+    }
+  }
+}
 
 /** Loads YouTube's iframe API once, on the first hover of the session. */
 function loadApi(): Promise<YTApi> {
@@ -143,13 +160,16 @@ export default function HoverYouTube({
         },
         events: {
           onReady: (e) => {
-            e.target.unloadModule("captions"); // older player
-            e.target.unloadModule("cc"); // current player
             e.target.mute();
+            killCaptions(e.target);
             e.target.playVideo();
           },
           onStateChange: (e) => {
-            if (e.data === YT.PlayerState.PLAYING) setShown(true);
+            if (e.data !== YT.PlayerState.PLAYING) return;
+            // The captions module isn't loaded until playback starts, so the
+            // call in onReady can land too early to take.
+            killCaptions(e.target);
+            setShown(true);
           },
         },
       });
