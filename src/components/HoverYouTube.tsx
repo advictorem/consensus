@@ -90,7 +90,7 @@ export default function HoverYouTube({
               player's own edges fall outside the tile without cropping the
               picture to speak of. */}
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&disablekb=1&fs=0&iv_load_policy=3`}
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0`}
             title=""
             tabIndex={-1}
             className="absolute left-1/2 top-1/2 h-[104%] w-[104%] -translate-x-1/2 -translate-y-1/2 border-0"
