@@ -3,13 +3,66 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+type YTPlayer = {
+  mute: () => void;
+  playVideo: () => void;
+  unloadModule: (name: string) => void;
+  destroy: () => void;
+};
+type YTApi = {
+  Player: new (
+    el: HTMLElement,
+    opts: {
+      videoId: string;
+      width: string;
+      height: string;
+      playerVars: Record<string, string | number>;
+      events: {
+        onReady: (e: { target: YTPlayer }) => void;
+        onStateChange: (e: { data: number }) => void;
+      };
+    },
+  ) => YTPlayer;
+  PlayerState: { PLAYING: number };
+};
+declare global {
+  interface Window {
+    YT?: YTApi;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+let apiPromise: Promise<YTApi> | null = null;
+
+/** Loads YouTube's iframe API once, on the first hover of the session. */
+function loadApi(): Promise<YTApi> {
+  if (apiPromise) return apiPromise;
+  apiPromise = new Promise<YTApi>((resolve) => {
+    if (window.YT?.Player) return resolve(window.YT);
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prev?.();
+      resolve(window.YT as YTApi);
+    };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  });
+  return apiPromise;
+}
+
 /**
  * Tile still that plays a YouTube film on hover, for work whose master we
  * don't host ourselves. Nothing is loaded from YouTube until the pointer
- * arrives; the player is mounted muted, chromeless and looping behind the
- * still, and only faded up once it reports ready, so the tile never flashes
- * black. It unmounts again on leave, so a pass across the grid doesn't leave
- * a row of players running.
+ * arrives; the film then plays muted, chromeless and looping behind the
+ * still, and is only faded up once it actually reports PLAYING, so the tile
+ * never flashes black. It is torn down again on leave, so a pass across the
+ * grid doesn't leave a row of players running.
+ *
+ * It goes through the iframe API rather than a plain embed so the captions
+ * module can be unloaded: `cc_load_policy=0` alone is overridden by a
+ * viewer whose YouTube account always shows captions, and subtitles across
+ * a silent hover preview look like a bug.
  */
 export default function HoverYouTube({
   id,
@@ -26,9 +79,11 @@ export default function HoverYouTube({
   sizes: string;
   priority?: boolean;
 }) {
-  const [mounted, setMounted] = useState(false);
-  const [shown, setShown] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
+  const mount = useRef<HTMLDivElement>(null);
+  const player = useRef<YTPlayer | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [shown, setShown] = useState(false);
 
   /**
    * Listen on the tile's media frame rather than on this element: the card
@@ -38,35 +93,74 @@ export default function HoverYouTube({
   useEffect(() => {
     const frame = wrap.current?.closest(".media-zoom");
     if (!frame) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-
-    const start = () => {
+    const on = () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      setMounted(true);
-      // The iframe fires load as soon as its document exists, well before the
-      // first frame is painted, so hold the fade a beat rather than cutting
-      // to the player's own black backdrop.
-      clearTimeout(timer);
-      timer = setTimeout(() => setShown(true), 900);
+      setHovered(true);
     };
-    const stop = () => {
-      clearTimeout(timer);
+    const off = () => {
+      setHovered(false);
       setShown(false);
-      setMounted(false);
     };
 
-    frame.addEventListener("pointerenter", start);
-    frame.addEventListener("pointerleave", stop);
-    frame.addEventListener("focusin", start);
-    frame.addEventListener("focusout", stop);
+    frame.addEventListener("pointerenter", on);
+    frame.addEventListener("pointerleave", off);
+    frame.addEventListener("focusin", on);
+    frame.addEventListener("focusout", off);
     return () => {
-      clearTimeout(timer);
-      frame.removeEventListener("pointerenter", start);
-      frame.removeEventListener("pointerleave", stop);
-      frame.removeEventListener("focusin", start);
-      frame.removeEventListener("focusout", stop);
+      frame.removeEventListener("pointerenter", on);
+      frame.removeEventListener("pointerleave", off);
+      frame.removeEventListener("focusin", on);
+      frame.removeEventListener("focusout", off);
     };
   }, []);
+
+  useEffect(() => {
+    if (!hovered) {
+      player.current?.destroy();
+      player.current = null;
+      return;
+    }
+    let dead = false;
+    loadApi().then((YT) => {
+      const host = mount.current;
+      if (dead || !host || player.current) return;
+      player.current = new YT.Player(host, {
+        videoId: id,
+        width: "100%",
+        height: "100%",
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          controls: 0,
+          loop: 1,
+          playlist: id,
+          playsinline: 1,
+          disablekb: 1,
+          fs: 0,
+          rel: 0,
+          iv_load_policy: 3,
+          cc_load_policy: 0,
+        },
+        events: {
+          onReady: (e) => {
+            e.target.unloadModule("captions"); // older player
+            e.target.unloadModule("cc"); // current player
+            e.target.mute();
+            e.target.playVideo();
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) setShown(true);
+          },
+        },
+      });
+    });
+    return () => {
+      dead = true;
+    };
+  }, [hovered, id]);
+
+  // Tear the player down if the tile unmounts mid-hover.
+  useEffect(() => () => player.current?.destroy(), []);
 
   return (
     <div ref={wrap} className="absolute inset-0">
@@ -79,7 +173,7 @@ export default function HoverYouTube({
         className="object-cover"
         style={{ objectPosition: position ?? "center" }}
       />
-      {mounted && (
+      {hovered && (
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-500 ${
@@ -89,11 +183,9 @@ export default function HoverYouTube({
           {/* Sized for a 16:9 frame and nudged a few percent past it, so the
               player's own edges fall outside the tile without cropping the
               picture to speak of. */}
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0`}
-            title=""
-            tabIndex={-1}
-            className="absolute left-1/2 top-1/2 h-[104%] w-[104%] -translate-x-1/2 -translate-y-1/2 border-0"
+          <div
+            ref={mount}
+            className="absolute left-1/2 top-1/2 h-[104%] w-[104%] -translate-x-1/2 -translate-y-1/2 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0"
           />
         </div>
       )}
