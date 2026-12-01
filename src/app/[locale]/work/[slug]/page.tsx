@@ -5,6 +5,7 @@ import InteriorHero from "@/components/InteriorHero";
 import SectionHeader from "@/components/SectionHeader";
 import ProjectCard from "@/components/ProjectCard";
 import FilmPlayer from "@/components/FilmPlayer";
+import YouTubeFilm from "@/components/YouTubeFilm";
 import FeatureVideo from "@/components/FeatureVideo";
 import GhostButton from "@/components/GhostButton";
 import {
@@ -92,7 +93,7 @@ export default async function ProjectPage({ params }: Params) {
           <div className="grid gap-8 sm:grid-cols-2 md:col-span-5 md:col-start-8">
             <div>
               <p className="t-label !text-[1.25rem] text-white/40">{ui.common.client}</p>
-              {p.clientMark && (
+              {p.clientMark ? (
                 <Image
                   src={p.clientMark.src}
                   alt={p.clientMark.alt}
@@ -100,6 +101,10 @@ export default async function ProjectPage({ params }: Params) {
                   height={195}
                   className="mt-4 h-auto w-[91px] opacity-90"
                 />
+              ) : (
+                /* No mark on file for this client — name it rather than
+                   leaving the column empty under its label. */
+                <p className="mt-4 text-[1.05rem] text-white/85">{p.client}</p>
               )}
             </div>
             <div>
@@ -175,6 +180,16 @@ export default async function ProjectPage({ params }: Params) {
       {p.film && (
         <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.campaignVideo}>
           <FilmPlayer src={p.film.src} poster={p.film.poster} title={p.film.title} />
+        </section>
+      )}
+
+      {p.youtubeFilm && (
+        <section className="container-x pt-[clamp(5rem,10vw,9rem)]" aria-label={ui.common.campaignVideo}>
+          <YouTubeFilm
+            id={p.youtubeFilm.id}
+            poster={p.youtubeFilm.poster}
+            title={p.youtubeFilm.title}
+          />
         </section>
       )}
 

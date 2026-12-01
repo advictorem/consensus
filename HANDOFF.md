@@ -52,6 +52,7 @@ _Build date: 2 November 2026 · Branch: `develop`_
 - **Interior heroes**: full-bleed LA photography, 30% black overlay, subtle vertical parallax on desktop only (disabled on mobile / reduced motion).
 - **Header**: transparent over hero → translucent black after scroll; active page indicator; full-screen mobile menu with staggered entrance.
 - **Capabilities accordion**, **portfolio image zoom**, **logo hover**, **location panel hover**, **footer "LET'S TALK." gradient hover**.
+- **YouTube films** (`YouTubeFilm.tsx`): a project with `youtubeFilm` gets a poster-and-play facade on its case study; nothing loads from YouTube until the viewer clicks, and the embed then uses the nocookie host. Used by the Sepulveda Transit Corridor piece, which has no self-hosted master.
 - **Open quote mark** (`QuoteMark.tsx`): the glyph from the supplied artwork, traced to a path so the shape matches exactly, sized 10% larger than the Roboto `&ldquo;` it replaced (which inked 34px wide at the 96px top of its clamp). Colour `#ad87d4`, taken from the artwork — see §6.
 - GSAP is installed (`gsap`, `@gsap/react`) but not yet required — everything shipped runs on native CSS + small rAF hooks, which keeps the bundle small. Use GSAP/ScrollTrigger for any future pinned or scrubbed sequences.
 
