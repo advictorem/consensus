@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import AnimatedHeading from "./AnimatedHeading";
 import ScrollFadeParallax from "./ScrollFadeParallax";
+import HeroFilm from "./HeroFilm";
 import { useUI } from "@/i18n/LocaleProvider";
 
 export default function VideoHero({
@@ -87,6 +88,9 @@ export default function VideoHero({
           >
             {copy}
           </p>
+          <div data-reveal style={{ ["--reveal-delay" as string]: "650ms" }}>
+            <HeroFilm src="/media/hero-film.mp4" poster="/media/hero-poster.jpg" />
+          </div>
         </ScrollFadeParallax>
       </div>
 
